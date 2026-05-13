@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Employees - MedVault Pro{% endblock %}
+{% block page_title %}Manage Employees{% endblock %}
+
+{% block content %}
+<div class="page-layout-split">
+    <!-- Add Employee Form -->
+    <div class="dashboard-card">
+        <div class="card-header">
+            <h3>➕ Add New Employee</h3>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="/admin/employees/add" id="add-employee-form">
+                <div class="form-group">
+                    <label for="full_name">Full Name *</label>
+                    <input type="text" id="full_name" name="full_name" placeholder="e.g., John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Username *</label>
+                    <input type="text" id="username" name="username" placeholder="e.g., john_doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required minlength="4">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block mt-2" id="btn-add-employee">➕ Add Employee</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Employee List -->
+    <div class="dashboard-card" style="flex: 2;">
+        <div class="card-header">
+            <h3>👥 Employee List</h3>
+            <span class="badge badge-info">{{ employees | length }} total</span>
+        </div>
+        <div class="card-body">
+            {% if error %}
+                <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+
+            {% if employees %}
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Full Name</th>
+                                <th>Username</th>
+                                <th>Joined</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for emp in employees %}
+                            <tr>
+                                <td><strong>#{{ emp[0] }}</strong></td>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-cell-avatar">{{ emp[2][0] | upper if emp[2] else 'E' }}</div>
+                                        <span>{{ emp[2] or emp[1] }}</span>
+                                    </div>
+                                </td>
+                                <td><code>{{ emp[1] }}</code></td>
+                                <td>{{ emp[4].strftime('%d %b %Y') if emp[4] else 'N/A' }}</td>
+                                <td>
+                                    <a href="/admin/employees/delete/{{ emp[0] }}" 
+                                       class="btn btn-danger btn-small" 
+                                       onclick="return confirm('Remove employee {{ emp[2] or emp[1] }}? This action cannot be undone.')"
+                                       id="btn-delete-emp-{{ emp[0] }}">
+                                        🗑️ Remove
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <span class="empty-icon">👥</span>
+                    <p>No employees added yet</p>
+                    <p class="text-muted">Add your first employee using the form</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

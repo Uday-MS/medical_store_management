@@ -1,36 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Medicine - Medical Store Management System</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    <!-- Navbar -->
-    <div class="navbar">
-        <h1>💊 Medical Store Management</h1>
-        <div class="nav-links">
-            <a href="/">🏠 Home</a>
-            <a href="/medicines">📋 View Medicines</a>
-            <a href="/bill">🧾 Generate Bill</a>
-            <a href="/logout" class="logout">🚪 Logout</a>
+{% extends "base.html" %}
+
+{% block title %}Add Medicine - MedVault Pro{% endblock %}
+{% block page_title %}Add New Medicine{% endblock %}
+
+{% block content %}
+<div class="form-page-container">
+    <div class="dashboard-card">
+        <div class="card-header">
+            <h3>➕ Add New Medicine</h3>
         </div>
-    </div>
-
-    <!-- Main Container -->
-    <div class="container">
-        <div class="card" style="max-width: 600px; margin-left: auto; margin-right: auto;">
-            <h2>➕ Add New Medicine</h2>
-
+        <div class="card-body">
             {% if error %}
                 <div class="alert alert-error">{{ error }}</div>
             {% endif %}
 
-            <form action="/add_medicine" method="POST">
+            <form action="/add_medicine" method="POST" id="add-medicine-form">
                 <div class="form-group">
                     <label for="name">Medicine Name *</label>
-                    <input type="text" id="name" name="name" placeholder="e.g., Aspirin" required>
+                    <input type="text" id="name" name="name" placeholder="e.g., Aspirin 500mg" required>
                 </div>
 
                 <div class="form-group">
@@ -38,29 +25,37 @@
                     <input type="text" id="category" name="category" placeholder="e.g., Painkiller" required>
                 </div>
 
-                <div class="flex">
-                    <div class="form-group" style="flex: 1;">
+                <div class="form-row">
+                    <div class="form-group">
                         <label for="price">Price (₹) *</label>
                         <input type="number" id="price" name="price" step="0.01" placeholder="e.g., 50.00" required>
                     </div>
 
-                    <div class="form-group" style="flex: 1;">
+                    <div class="form-group">
                         <label for="quantity">Quantity *</label>
-                        <input type="number" id="quantity" name="quantity" placeholder="e.g., 100" required>
+                        <input type="number" id="quantity" name="quantity" placeholder="e.g., 100" required min="0">
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="expiry">Expiry Date *</label>
-                    <input type="date" id="expiry" name="expiry" required>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiry">Expiry Date *</label>
+                        <input type="date" id="expiry" name="expiry" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="threshold">Low Stock Threshold</label>
+                        <input type="number" id="threshold" name="threshold" value="10" min="1" placeholder="e.g., 10">
+                        <small class="form-hint">Alert when stock falls below this number</small>
+                    </div>
                 </div>
 
-                <div class="flex" style="gap: 1rem; margin-top: 2rem;">
-                    <button type="submit" class="btn btn-primary" style="flex: 1;">✅ Add Medicine</button>
-                    <a href="/medicines" class="btn btn-secondary" style="flex: 1; text-align: center;">❌ Cancel</a>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="btn-submit-medicine">✅ Add Medicine</button>
+                    <a href="/medicines" class="btn btn-secondary">Cancel</a>
                 </div>
             </form>
         </div>
     </div>
-</body>
-</html>
+</div>
+{% endblock %}

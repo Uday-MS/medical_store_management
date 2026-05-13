@@ -3,37 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login - Medical Store</title>
+    <title>Login - MedVault Pro</title>
+    <meta name="description" content="Login to MedVault Pro — Enterprise Medical Store Management System">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body class="login-page">
     <div class="login-container">
         <div class="login-card">
-            <h1>💊 Medical Store</h1>
-            <p class="text-center text-muted mb-3">Admin Login</p>
+            <!-- Logo -->
+            <div class="login-logo">
+                <div class="login-logo-icon">💊</div>
+                <h1>MedVault <span>PRO</span></h1>
+                <p class="login-subtitle">Enterprise Medical Store Management</p>
+            </div>
 
             {% if error %}
                 <div class="alert alert-error">{{ error }}</div>
             {% endif %}
 
-            <form method="POST">
+            <form method="POST" id="login-form">
                 <div class="form-group">
                     <label for="username">Username</label>
-                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required autocomplete="username">
                 </div>
 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
                 </div>
 
-                <button type="submit" class="btn btn-primary btn-block mt-2">Login</button>
+                <button type="submit" class="btn btn-primary btn-block btn-login" id="btn-login">
+                    Sign In
+                </button>
             </form>
 
-            <p class="text-center text-muted mt-3" style="font-size: 0.85rem;">
-                Demo: admin / admin123
-            </p>
+            <div class="login-footer">
+                <p>Secure login for authorized personnel only</p>
+                <div class="login-badge">
+                    <span class="shield-icon">🔒</span>
+                    <span>256-bit Encrypted</span>
+                </div>
+            </div>
         </div>
+
+        <!-- Decorative background elements -->
+        <div class="login-bg-shape shape-1"></div>
+        <div class="login-bg-shape shape-2"></div>
+        <div class="login-bg-shape shape-3"></div>
     </div>
 </body>
 </html>
