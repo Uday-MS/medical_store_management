@@ -1,76 +1,46 @@
 {% extends "base.html" %}
-
-{% block title %}Billing History - MedVault Pro{% endblock %}
-{% block page_title %}Billing History{% endblock %}
+{% block title %}Sales History - MedVault Pro{% endblock %}
+{% block page_title %}Sales History{% endblock %}
 
 {% block content %}
-<!-- Summary Stats -->
-<div class="stats-grid stats-grid-small">
+<div class="stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">
     <div class="stat-card stat-success">
-        <div class="stat-icon">💰</div>
-        <div class="stat-details">
-            <span class="stat-value">₹{{ "%.2f" | format(total_revenue or 0) }}</span>
-            <span class="stat-label">Total Revenue</span>
-        </div>
+        <div class="stat-icon"><span class="material-symbols-outlined">payments</span></div>
+        <div class="stat-details"><span class="stat-value">₹{{ "%.0f" | format(total_revenue or 0) }}</span><span class="stat-label">Total Revenue</span></div>
     </div>
     <div class="stat-card stat-primary">
-        <div class="stat-icon">🧾</div>
-        <div class="stat-details">
-            <span class="stat-value">{{ total_bills or 0 }}</span>
-            <span class="stat-label">Total Bills</span>
-        </div>
+        <div class="stat-icon"><span class="material-symbols-outlined">receipt_long</span></div>
+        <div class="stat-details"><span class="stat-value">{{ total_bills or 0 }}</span><span class="stat-label">Total Bills</span></div>
     </div>
 </div>
 
-<!-- Bills Table -->
 <div class="dashboard-card">
-    <div class="card-header">
-        <h3>📋 All Bills</h3>
-    </div>
+    <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">analytics</span>All Bills</h3></div>
     <div class="card-body">
-        {% if error %}
-            <div class="alert alert-error">{{ error }}</div>
-        {% endif %}
-
+        {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
         {% if bills %}
             <div class="table-responsive">
                 <table>
-                    <thead>
-                        <tr>
-                            <th>Bill ID</th>
-                            <th>Medicine</th>
-                            <th>Category</th>
-                            <th>Qty</th>
-                            <th>Total</th>
-                            <th>Date</th>
-                            <th>Billed By</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>Bill ID</th><th>Medicine</th><th>Category</th><th>Qty</th><th>Total</th><th>Date</th><th>Billed By</th></tr></thead>
                     <tbody>
                         {% for bill in bills %}
                         <tr>
                             <td><strong>#{{ bill[0] }}</strong></td>
-                            <td>{{ bill[1] or 'Deleted Medicine' }}</td>
+                            <td>{{ bill[1] or 'Deleted' }}</td>
                             <td>{{ bill[2] or '—' }}</td>
-                            <td>{{ bill[3] }} units</td>
+                            <td>{{ bill[3] }}</td>
                             <td><strong>₹{{ "%.2f" | format(bill[4]) }}</strong></td>
                             <td>{{ bill[5] }}</td>
-                            <td>
-                                {% if bill[6] %}
-                                    <span class="badge badge-info">{{ bill[6] }}</span>
-                                {% else %}
-                                    <span class="text-muted">—</span>
-                                {% endif %}
-                            </td>
+                            <td>{% if bill[6] %}<span class="badge badge-info">{{ bill[6] }}</span>{% else %}<span class="text-muted">—</span>{% endif %}</td>
                         </tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
-            <p class="text-muted mt-3">Total Records: <strong>{{ bills | length }}</strong></p>
+            <p class="text-muted mt-3">Total: <strong>{{ bills | length }}</strong> records</p>
         {% else %}
             <div class="empty-state">
-                <span class="empty-icon">🧾</span>
+                <span class="material-symbols-outlined" style="font-size:3rem;color:var(--outline)">receipt_long</span>
                 <p>No billing records found</p>
                 <a href="/bill" class="btn btn-primary mt-2">Generate First Bill</a>
             </div>

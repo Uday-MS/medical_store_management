@@ -1,41 +1,28 @@
 {% extends "base.html" %}
-
 {% block title %}Medicine Inventory - MedVault Pro{% endblock %}
-{% block page_title %}Medicine Inventory{% endblock %}
+{% block page_title %}Inventory{% endblock %}
 
 {% block content %}
 <div class="dashboard-card">
     <div class="card-header">
-        <h3>💊 Medicine Inventory</h3>
+        <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">inventory_2</span>Medicine Inventory</h3>
         {% if current_role == 'admin' %}
-        <a href="/add" class="btn btn-primary btn-small" id="btn-add-new">➕ Add Medicine</a>
+        <a href="/add" class="btn btn-primary btn-small" id="btn-add-new"><span class="material-symbols-outlined" style="font-size:16px">add</span> Add Medicine</a>
         {% endif %}
     </div>
     <div class="card-body">
-        {% if error %}
-            <div class="alert alert-error">{{ error }}</div>
-        {% endif %}
+        {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
 
-        <!-- Search Bar -->
         <form method="GET" action="/search" class="search-box" id="search-form">
             <input type="text" name="query" placeholder="Search medicine by name or category..." value="{{ search_query or '' }}" id="search-input">
-            <button type="submit" id="btn-search">🔍 Search</button>
+            <button type="submit" id="btn-search"><span class="material-symbols-outlined" style="font-size:16px;vertical-align:text-bottom">search</span> Search</button>
         </form>
 
-        <!-- Medicines Table -->
         {% if data %}
             <div class="table-responsive">
                 <table>
                     <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Category</th>
-                            <th>Price</th>
-                            <th>Stock</th>
-                            <th>Expiry Status</th>
-                            <th>Actions</th>
-                        </tr>
+                        <tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Expiry</th><th>Actions</th></tr>
                     </thead>
                     <tbody>
                         {% for med in data %}
@@ -46,31 +33,29 @@
                             <td>₹{{ med[3] | float }}</td>
                             <td>
                                 {% if med[7] and med[4] < med[7] %}
-                                    <span class="status danger">⚠️ {{ med[4] }} units</span>
+                                    <span class="status danger"><span class="material-symbols-outlined" style="font-size:14px">warning</span> {{ med[4] }}</span>
                                 {% elif med[4] == 0 %}
-                                    <span class="status danger">🚫 Out of Stock</span>
+                                    <span class="status danger"><span class="material-symbols-outlined" style="font-size:14px">block</span> Out</span>
                                 {% else %}
-                                    <strong>{{ med[4] }} units</strong>
+                                    <strong>{{ med[4] }}</strong>
                                 {% endif %}
                             </td>
                             <td>
                                 {% if med[6] is not none and med[6] < 0 %}
-                                    <span class="status danger">🚨 Expired</span>
+                                    <span class="status danger"><span class="material-symbols-outlined" style="font-size:14px">error</span> Expired</span>
                                 {% elif med[6] is not none and med[6] < 30 %}
-                                    <span class="status warning">⚠️ {{ med[6] }}d left</span>
+                                    <span class="status warning">{{ med[6] }}d left</span>
                                 {% elif med[6] is not none %}
-                                    <span class="status safe">✅ {{ med[6] }}d left</span>
-                                {% else %}
-                                    <span class="text-muted">—</span>
-                                {% endif %}
+                                    <span class="status safe"><span class="material-symbols-outlined" style="font-size:14px">check_circle</span> {{ med[6] }}d</span>
+                                {% else %}<span class="text-muted">—</span>{% endif %}
                             </td>
                             <td>
                                 <div class="actions">
                                     {% if current_role == 'admin' %}
-                                    <a href="/edit/{{ med[0] }}" class="btn btn-primary btn-small" title="Edit">✏️</a>
-                                    <a href="/delete/{{ med[0] }}" class="btn btn-danger btn-small" onclick="return confirm('Delete {{ med[1] }}?')" title="Delete">🗑️</a>
+                                    <a href="/edit/{{ med[0] }}" class="btn btn-primary btn-small" title="Edit"><span class="material-symbols-outlined" style="font-size:16px">edit</span></a>
+                                    <a href="/delete/{{ med[0] }}" class="btn btn-danger btn-small" onclick="return confirm('Delete {{ med[1] }}?')" title="Delete"><span class="material-symbols-outlined" style="font-size:16px">delete</span></a>
                                     {% endif %}
-                                    <a href="/sell/{{ med[0] }}" class="btn btn-success btn-small" title="Quick sell 1 unit">💰</a>
+                                    <a href="/sell/{{ med[0] }}" class="btn btn-success btn-small" title="Sell 1"><span class="material-symbols-outlined" style="font-size:16px">point_of_sale</span></a>
                                 </div>
                             </td>
                         </tr>
@@ -78,17 +63,12 @@
                     </tbody>
                 </table>
             </div>
-
-            <p class="text-muted mt-3">Showing <strong>{{ data | length }}</strong> medicine(s)
-                {% if search_query %} matching "<em>{{ search_query }}</em>" — <a href="/medicines">Clear search</a>{% endif %}
-            </p>
+            <p class="text-muted mt-3">Showing <strong>{{ data | length }}</strong> medicine(s){% if search_query %} matching "<em>{{ search_query }}</em>" — <a href="/medicines">Clear</a>{% endif %}</p>
         {% else %}
             <div class="empty-state">
-                <span class="empty-icon">💊</span>
+                <span class="material-symbols-outlined" style="font-size:3rem;color:var(--outline)">medication</span>
                 <p>No medicines found</p>
-                {% if current_role == 'admin' %}
-                <a href="/add" class="btn btn-primary mt-2">➕ Add First Medicine</a>
-                {% endif %}
+                {% if current_role == 'admin' %}<a href="/add" class="btn btn-primary mt-2">Add First Medicine</a>{% endif %}
             </div>
         {% endif %}
     </div>

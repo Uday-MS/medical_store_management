@@ -1,87 +1,61 @@
 {% extends "base.html" %}
-
 {% block title %}Generate Bill - MedVault Pro{% endblock %}
-{% block page_title %}Generate Bill{% endblock %}
+{% block page_title %}Billing{% endblock %}
 
 {% block content %}
 <div class="form-page-container">
     <div class="dashboard-card">
-        <div class="card-header">
-            <h3>🧾 Generate Bill</h3>
-        </div>
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">receipt_long</span>Generate Bill</h3></div>
         <div class="card-body">
-            {% if error %}
-                <div class="alert alert-error">{{ error }}</div>
-            {% endif %}
+            {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
 
             {% if success %}
                 <div class="bill-success">
-                    <div class="bill-success-icon">✅</div>
+                    <span class="material-symbols-outlined" style="font-size:3rem;color:var(--medical-green)">check_circle</span>
                     <h3>Bill Generated Successfully!</h3>
-
                     <div class="bill-receipt">
                         <div class="receipt-header">
-                            <span class="receipt-logo">💊</span>
+                            <span class="material-symbols-outlined receipt-logo" style="color:var(--primary)">local_hospital</span>
                             <h4>MedVault Pro</h4>
                             <p class="text-muted">Bill Receipt</p>
                         </div>
                         <div class="receipt-body">
-                            {% if med_name %}
-                            <div class="receipt-row">
-                                <span>Medicine</span>
-                                <strong>{{ med_name }}</strong>
-                            </div>
-                            {% endif %}
-                            <div class="receipt-row">
-                                <span>Price per Unit</span>
-                                <strong>₹{{ price | float }}</strong>
-                            </div>
-                            <div class="receipt-row">
-                                <span>Quantity Sold</span>
-                                <strong>{{ quantity }} unit(s)</strong>
-                            </div>
+                            {% if med_name %}<div class="receipt-row"><span>Medicine</span><strong>{{ med_name }}</strong></div>{% endif %}
+                            <div class="receipt-row"><span>Price/Unit</span><strong>₹{{ price | float }}</strong></div>
+                            <div class="receipt-row"><span>Quantity</span><strong>{{ quantity }} unit(s)</strong></div>
                             <div class="receipt-divider"></div>
-                            <div class="receipt-row receipt-total">
-                                <span>Total Amount</span>
-                                <strong>₹{{ total | float }}</strong>
-                            </div>
+                            <div class="receipt-row receipt-total"><span>Total</span><strong>₹{{ total | float }}</strong></div>
                         </div>
                     </div>
-
-                    <div class="form-actions mt-3">
-                        <a href="/bill" class="btn btn-primary" id="btn-new-bill">🧾 New Bill</a>
-                        <a href="/medicines" class="btn btn-secondary" id="btn-view-inventory">📦 Inventory</a>
+                    <div class="form-actions mt-3" style="justify-content:center">
+                        <a href="/bill" class="btn btn-primary">New Bill</a>
+                        <a href="/medicines" class="btn btn-secondary">Inventory</a>
                     </div>
                 </div>
             {% else %}
                 <form method="POST" id="bill-form">
                     <div class="form-group">
-                        <label for="med_id">Medicine ID *</label>
+                        <label for="med_id">Medicine ID</label>
                         <input type="number" id="med_id" name="med_id" placeholder="Enter medicine ID" required>
-                        <small class="form-hint">
-                            <a href="/medicines" style="color: var(--accent-color);">View all medicines →</a>
-                        </small>
+                        <small class="form-hint"><a href="/medicines" style="color:var(--primary)">View all medicines →</a></small>
                     </div>
-
                     <div class="form-group">
-                        <label for="quantity">Quantity *</label>
+                        <label for="quantity">Quantity</label>
                         <input type="number" id="quantity" name="quantity" placeholder="Enter quantity to sell" min="1" required>
                     </div>
-
                     <div class="form-actions">
-                        <button type="submit" class="btn btn-success" id="btn-generate-bill">🧾 Generate Bill</button>
+                        <button type="submit" class="btn btn-success"><span class="material-symbols-outlined" style="font-size:16px">receipt_long</span> Generate Bill</button>
                         <a href="/medicines" class="btn btn-secondary">Cancel</a>
                     </div>
                 </form>
-
                 <div class="info-banner mt-3">
-                    <div class="info-banner-icon">ℹ️</div>
+                    <span class="material-symbols-outlined info-banner-icon" style="color:var(--info)">info</span>
                     <div class="info-banner-content">
                         <strong>How to use</strong>
                         <ol class="help-list">
-                            <li>Go to <a href="/medicines">View Medicines</a> and note the medicine ID</li>
-                            <li>Enter the Medicine ID and quantity above</li>
-                            <li>Click "Generate Bill" — stock is updated automatically</li>
+                            <li>Go to <a href="/medicines">Inventory</a> and note the medicine ID</li>
+                            <li>Enter the ID and quantity above</li>
+                            <li>Click "Generate Bill" — stock updates automatically</li>
                         </ol>
                     </div>
                 </div>

@@ -4,22 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}MedVault Pro{% endblock %}</title>
-    <meta name="description" content="Enterprise Medical Store Management System — Inventory, Billing, and Analytics">
+    <meta name="description" content="Enterprise Medical Store Management System">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     {% block head %}{% endblock %}
 </head>
 <body>
-    <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="logo-area">
-                <div class="logo-icon">💊</div>
+                <div class="logo-icon">
+                    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;font-size:1.3rem">local_hospital</span>
+                </div>
                 <div class="logo-text">
-                    <h1>MedVault</h1>
-                    <span class="logo-sub">PRO</span>
+                    <h1>MedVault Pro</h1>
+                    <span class="logo-sub">Enterprise Healthcare</span>
                 </div>
             </div>
         </div>
@@ -36,62 +38,64 @@
             <div class="nav-section-title">Main</div>
 
             {% if current_role == 'admin' %}
-            <a href="/admin/dashboard" class="nav-item {% if request.path == '/admin/dashboard' %}active{% endif %}" id="nav-dashboard">
-                <span class="nav-icon">📊</span>
-                <span class="nav-label">Dashboard</span>
+            <a href="/admin/dashboard" class="nav-item {% if request.path == '/admin/dashboard' %}active{% endif %}">
+                <span class="material-symbols-outlined nav-icon">dashboard</span>
+                <span>Dashboard</span>
             </a>
             {% else %}
-            <a href="/employee/dashboard" class="nav-item {% if request.path == '/employee/dashboard' %}active{% endif %}" id="nav-dashboard">
-                <span class="nav-icon">📊</span>
-                <span class="nav-label">Dashboard</span>
+            <a href="/employee/dashboard" class="nav-item {% if request.path == '/employee/dashboard' %}active{% endif %}">
+                <span class="material-symbols-outlined nav-icon">dashboard</span>
+                <span>Dashboard</span>
             </a>
             {% endif %}
 
-            <a href="/medicines" class="nav-item {% if request.path == '/medicines' %}active{% endif %}" id="nav-medicines">
-                <span class="nav-icon">💊</span>
-                <span class="nav-label">Medicines</span>
+            <a href="/medicines" class="nav-item {% if request.path == '/medicines' %}active{% endif %}">
+                <span class="material-symbols-outlined nav-icon">inventory_2</span>
+                <span>Inventory</span>
             </a>
 
-            <a href="/bill" class="nav-item {% if request.path == '/bill' %}active{% endif %}" id="nav-billing">
-                <span class="nav-icon">🧾</span>
-                <span class="nav-label">Generate Bill</span>
+            <a href="/bill" class="nav-item {% if request.path == '/bill' %}active{% endif %}">
+                <span class="material-symbols-outlined nav-icon">receipt_long</span>
+                <span>Billing</span>
             </a>
 
             {% if current_role == 'admin' %}
             <div class="nav-section-title">Administration</div>
 
-            <a href="/add" class="nav-item {% if request.path == '/add' %}active{% endif %}" id="nav-add-medicine">
-                <span class="nav-icon">➕</span>
-                <span class="nav-label">Add Medicine</span>
+            <a href="/add" class="nav-item {% if request.path == '/add' %}active{% endif %}">
+                <span class="material-symbols-outlined nav-icon">add_circle</span>
+                <span>Add Medicine</span>
             </a>
 
-            <a href="/admin/employees" class="nav-item {% if request.path == '/admin/employees' %}active{% endif %}" id="nav-employees">
-                <span class="nav-icon">👥</span>
-                <span class="nav-label">Employees</span>
+            <a href="/admin/employees" class="nav-item {% if request.path == '/admin/employees' %}active{% endif %}">
+                <span class="material-symbols-outlined nav-icon">group</span>
+                <span>Staff</span>
             </a>
 
-            <a href="/admin/billing-history" class="nav-item {% if request.path == '/admin/billing-history' %}active{% endif %}" id="nav-billing-history">
-                <span class="nav-icon">📋</span>
-                <span class="nav-label">Billing History</span>
+            <a href="/admin/billing-history" class="nav-item {% if request.path == '/admin/billing-history' %}active{% endif %}">
+                <span class="material-symbols-outlined nav-icon">analytics</span>
+                <span>Sales History</span>
             </a>
             {% endif %}
         </nav>
 
         <div class="sidebar-footer">
-            <a href="/logout" class="nav-item logout-btn" id="nav-logout">
-                <span class="nav-icon">🚪</span>
-                <span class="nav-label">Logout</span>
+            <a href="/logout" class="nav-item logout-btn">
+                <span class="material-symbols-outlined nav-icon">logout</span>
+                <span>Logout</span>
             </a>
         </div>
     </aside>
 
-    <!-- Main Content Area -->
     <main class="main-content" id="main-content">
-        <!-- Top Bar -->
         <header class="topbar">
-            <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">☰</button>
-            <div class="topbar-title">
-                <h2>{% block page_title %}Dashboard{% endblock %}</h2>
+            <div style="display:flex;align-items:center">
+                <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="topbar-title">
+                    <h2>{% block page_title %}Dashboard{% endblock %}</h2>
+                </div>
             </div>
             <div class="topbar-actions">
                 <div class="topbar-greeting">
@@ -100,11 +104,10 @@
             </div>
         </header>
 
-        <!-- Flash Messages -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 {% for category, message in messages %}
-                <div class="alert alert-{{ category }} flash-msg" id="flash-msg">
+                <div class="alert alert-{{ category }} flash-msg">
                     {{ message }}
                     <button class="alert-close" onclick="this.parentElement.remove()">×</button>
                 </div>
@@ -112,33 +115,27 @@
             {% endif %}
         {% endwith %}
 
-        <!-- Page Content -->
         <div class="page-content">
             {% block content %}{% endblock %}
         </div>
 
-        <!-- Footer -->
         <footer class="main-footer">
-            <p>© {{ current_year }} MedVault Pro — Enterprise Medical Store Management</p>
+            <p>© {{ current_year }} MedVault Pro — Enterprise Healthcare Management</p>
         </footer>
     </main>
 
     <script>
-        function toggleSidebar() {
+        function toggleSidebar(){
             document.getElementById('sidebar').classList.toggle('collapsed');
             document.getElementById('main-content').classList.toggle('expanded');
         }
-
-        // Auto-dismiss flash messages after 4 seconds
-        setTimeout(() => {
-            document.querySelectorAll('.flash-msg').forEach(el => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(-10px)';
-                setTimeout(() => el.remove(), 300);
+        setTimeout(()=>{
+            document.querySelectorAll('.flash-msg').forEach(el=>{
+                el.style.opacity='0';el.style.transform='translateY(-10px)';
+                setTimeout(()=>el.remove(),300);
             });
-        }, 4000);
+        },4000);
     </script>
-
     {% block scripts %}{% endblock %}
 </body>
 </html>

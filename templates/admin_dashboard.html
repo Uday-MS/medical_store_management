@@ -1,82 +1,73 @@
 {% extends "base.html" %}
-
 {% block title %}Admin Dashboard - MedVault Pro{% endblock %}
-{% block page_title %}Admin Dashboard{% endblock %}
+{% block page_title %}Overview{% endblock %}
 
 {% block content %}
-<!-- Stats Cards Row -->
+<p style="color:var(--on-surface-variant);margin-bottom:1.5rem;font-size:.95rem">Welcome back. Here's what's happening today.</p>
+
 <div class="stats-grid">
     <div class="stat-card stat-primary">
-        <div class="stat-icon">💊</div>
+        <div class="stat-icon"><span class="material-symbols-outlined">medication</span></div>
         <div class="stat-details">
             <span class="stat-value">{{ stats.get('total_medicines', 0) }}</span>
             <span class="stat-label">Total Medicines</span>
         </div>
     </div>
-
-    <div class="stat-card stat-info">
-        <div class="stat-icon">📦</div>
-        <div class="stat-details">
-            <span class="stat-value">{{ stats.get('total_stock', 0) }}</span>
-            <span class="stat-label">Total Stock Units</span>
-        </div>
-    </div>
-
     <div class="stat-card stat-success">
-        <div class="stat-icon">💰</div>
+        <div class="stat-icon"><span class="material-symbols-outlined">payments</span></div>
         <div class="stat-details">
-            <span class="stat-value">₹{{ "%.2f" | format(stats.get('today_revenue', 0)) }}</span>
+            <span class="stat-value">₹{{ "%.0f" | format(stats.get('today_revenue', 0)) }}</span>
             <span class="stat-label">Today's Revenue</span>
         </div>
     </div>
-
-    <div class="stat-card stat-accent">
-        <div class="stat-icon">🧾</div>
+    <div class="stat-card stat-info">
+        <div class="stat-icon"><span class="material-symbols-outlined">receipt_long</span></div>
         <div class="stat-details">
             <span class="stat-value">{{ stats.get('today_bills', 0) }}</span>
             <span class="stat-label">Today's Bills</span>
         </div>
     </div>
-
     <div class="stat-card stat-warning">
-        <div class="stat-icon">⚠️</div>
+        <div class="stat-icon"><span class="material-symbols-outlined">warning</span></div>
         <div class="stat-details">
             <span class="stat-value">{{ stats.get('low_stock', 0) }}</span>
-            <span class="stat-label">Low Stock Items</span>
+            <span class="stat-label">Low Stock Alerts</span>
         </div>
     </div>
-
     <div class="stat-card stat-danger">
-        <div class="stat-icon">🚨</div>
+        <div class="stat-icon"><span class="material-symbols-outlined">error</span></div>
         <div class="stat-details">
             <span class="stat-value">{{ stats.get('expired', 0) }}</span>
-            <span class="stat-label">Expired Medicines</span>
+            <span class="stat-label">Expired Items</span>
         </div>
     </div>
-
+    <div class="stat-card stat-accent">
+        <div class="stat-icon"><span class="material-symbols-outlined">schedule</span></div>
+        <div class="stat-details">
+            <span class="stat-value">{{ stats.get('expiring_soon', 0) }}</span>
+            <span class="stat-label">Expiring Soon</span>
+        </div>
+    </div>
     <div class="stat-card stat-purple">
-        <div class="stat-icon">👥</div>
+        <div class="stat-icon"><span class="material-symbols-outlined">group</span></div>
         <div class="stat-details">
             <span class="stat-value">{{ stats.get('total_employees', 0) }}</span>
             <span class="stat-label">Employees</span>
         </div>
     </div>
-
     <div class="stat-card stat-teal">
-        <div class="stat-icon">📈</div>
+        <div class="stat-icon"><span class="material-symbols-outlined">trending_up</span></div>
         <div class="stat-details">
-            <span class="stat-value">₹{{ "%.2f" | format(stats.get('total_revenue', 0)) }}</span>
+            <span class="stat-value">₹{{ "%.0f" | format(stats.get('total_revenue', 0)) }}</span>
             <span class="stat-label">Total Revenue</span>
         </div>
     </div>
 </div>
 
-<!-- Two Column Layout -->
 <div class="dashboard-grid">
-    <!-- Low Stock Alerts -->
     <div class="dashboard-card">
         <div class="card-header">
-            <h3>⚠️ Low Stock Alerts</h3>
+            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--warning)">warning</span>Low Stock Alerts</h3>
             <a href="/medicines" class="btn btn-small btn-outline">View All</a>
         </div>
         <div class="card-body">
@@ -95,17 +86,16 @@
                 {% endfor %}
             {% else %}
                 <div class="empty-state">
-                    <span class="empty-icon">✅</span>
+                    <span class="material-symbols-outlined" style="font-size:2.5rem;color:var(--medical-green)">check_circle</span>
                     <p>All medicines are well-stocked!</p>
                 </div>
             {% endif %}
         </div>
     </div>
 
-    <!-- Recent Bills -->
     <div class="dashboard-card">
         <div class="card-header">
-            <h3>🧾 Recent Bills</h3>
+            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">receipt_long</span>Recent Bills</h3>
             <a href="/admin/billing-history" class="btn btn-small btn-outline">View All</a>
         </div>
         <div class="card-body">
@@ -114,74 +104,50 @@
                 <div class="bill-item">
                     <div class="bill-item-info">
                         <span class="bill-item-name">{{ bill[1] or 'Deleted Medicine' }}</span>
-                        <span class="bill-item-detail">Qty: {{ bill[2] }} &middot; {{ bill[4] }} {% if bill[5] %}&middot; by {{ bill[5] }}{% endif %}</span>
+                        <span class="bill-item-detail">Qty: {{ bill[2] }} · {{ bill[4] }} {% if bill[5] %}· {{ bill[5] }}{% endif %}</span>
                     </div>
                     <div class="bill-item-amount">₹{{ "%.2f" | format(bill[3]) }}</div>
                 </div>
                 {% endfor %}
             {% else %}
                 <div class="empty-state">
-                    <span class="empty-icon">📋</span>
+                    <span class="material-symbols-outlined" style="font-size:2.5rem;color:var(--outline)">receipt_long</span>
                     <p>No bills generated yet</p>
                 </div>
             {% endif %}
         </div>
     </div>
 
-    <!-- Quick Actions -->
     <div class="dashboard-card">
-        <div class="card-header">
-            <h3>⚡ Quick Actions</h3>
-        </div>
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">bolt</span>Quick Actions</h3></div>
         <div class="card-body">
             <div class="quick-actions-grid">
-                <a href="/add" class="quick-action" id="qa-add-medicine">
-                    <span class="qa-icon">➕</span>
-                    <span class="qa-label">Add Medicine</span>
-                </a>
-                <a href="/bill" class="quick-action" id="qa-generate-bill">
-                    <span class="qa-icon">🧾</span>
-                    <span class="qa-label">Generate Bill</span>
-                </a>
-                <a href="/medicines" class="quick-action" id="qa-view-inventory">
-                    <span class="qa-icon">📦</span>
-                    <span class="qa-label">View Inventory</span>
-                </a>
-                <a href="/admin/employees" class="quick-action" id="qa-manage-staff">
-                    <span class="qa-icon">👥</span>
-                    <span class="qa-label">Manage Staff</span>
-                </a>
-                <a href="/admin/billing-history" class="quick-action" id="qa-billing-history">
-                    <span class="qa-icon">📊</span>
-                    <span class="qa-label">Sales History</span>
-                </a>
-                <a href="/medicines" class="quick-action" id="qa-search">
-                    <span class="qa-icon">🔍</span>
-                    <span class="qa-label">Search</span>
-                </a>
+                <a href="/add" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--primary)">add_circle</span><span class="qa-label">Add Medicine</span></a>
+                <a href="/bill" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--medical-green)">receipt_long</span><span class="qa-label">Generate Bill</span></a>
+                <a href="/medicines" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--info)">inventory_2</span><span class="qa-label">Inventory</span></a>
+                <a href="/admin/employees" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--primary-container)">group</span><span class="qa-label">Manage Staff</span></a>
+                <a href="/admin/billing-history" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--warning)">analytics</span><span class="qa-label">Sales History</span></a>
+                <a href="/medicines" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--outline)">search</span><span class="qa-label">Search</span></a>
             </div>
         </div>
     </div>
 
-    <!-- Categories Breakdown -->
     <div class="dashboard-card">
-        <div class="card-header">
-            <h3>📂 Categories</h3>
-        </div>
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">category</span>Categories</h3></div>
         <div class="card-body">
             {% if stats.get('categories') %}
                 {% for cat in stats.categories %}
                 <div class="category-item">
-                    <span class="category-name">{{ cat[0] or 'Uncategorized' }}</span>
+                    <span class="category-name">{{ cat[0] or 'Other' }}</span>
                     <div class="category-bar-container">
-                        <div class="category-bar" style="width: {{ (cat[1] / stats.total_medicines * 100) if stats.total_medicines > 0 else 0 }}%"></div>
+                        <div class="category-bar" style="width:{{ (cat[1] / stats.total_medicines * 100) if stats.total_medicines > 0 else 0 }}%"></div>
                     </div>
                     <span class="category-count">{{ cat[1] }}</span>
                 </div>
                 {% endfor %}
             {% else %}
                 <div class="empty-state">
-                    <span class="empty-icon">📂</span>
+                    <span class="material-symbols-outlined" style="font-size:2.5rem;color:var(--outline)">category</span>
                     <p>No categories found</p>
                 </div>
             {% endif %}
