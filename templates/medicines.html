@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicines - Medical Store Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <h1>💊 Medical Store Management</h1>
+        <div class="nav-links">
+            <a href="/">🏠 Home</a>
+            <a href="/add">➕ Add Medicine</a>
+            <a href="/bill">🧾 Generate Bill</a>
+            <a href="/logout" class="logout">🚪 Logout</a>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="card">
+            <h2>Medicine Inventory 💊</h2>
+
+            {% if error %}
+                <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+
+            <!-- Search Bar -->
+            <form method="GET" action="/search" class="search-box">
+                <input type="text" name="query" placeholder="Search medicine by name or category..." value="{{ search_query or '' }}">
+                <button type="submit">🔍 Search</button>
+            </form>
+
+            <!-- Medicines Table -->
+            {% if data %}
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Expiry Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for med in data %}
+                            <tr>
+                                <td><strong>#{{ med[0] }}</strong></td>
+                                <td>{{ med[1] }}</td>
+                                <td>{{ med[2] }}</td>
+                                <td>₹{{ med[3] | float }}</td>
+                                <td><strong>{{ med[4] }} units</strong></td>
+                                <td>
+                                    {% if med[6] < 0 %}
+                                        <span class="status danger">⚠️ Expired</span>
+                                    {% elif med[6] < 30 %}
+                                        <span class="status warning">⚠️ Expiring Soon ({{ med[6] }} days)</span>
+                                    {% else %}
+                                        <span class="status safe">✅ Safe ({{ med[6] }} days)</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <a href="/edit/{{ med[0] }}" class="btn btn-primary btn-small">✏️ Edit</a>
+                                        <a href="/delete/{{ med[0] }}" class="btn btn-danger btn-small" onclick="return confirm('Delete this medicine?')">❌ Delete</a>
+                                        <a href="/sell/{{ med[0] }}" class="btn btn-success btn-small" title="Sell 1 unit">💰 Sell</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="text-muted mt-3">Total Medicines: <strong>{{ data | length }}</strong></p>
+            {% else %}
+                <div style="text-align: center; padding: 3rem;">
+                    <p class="text-muted" style="font-size: 1.1rem;">No medicines found</p>
+                    <a href="/add" class="btn btn-primary mt-2">➕ Add First Medicine</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

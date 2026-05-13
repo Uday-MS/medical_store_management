@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Bill - Medical Store Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <h1>💊 Medical Store Management</h1>
+        <div class="nav-links">
+            <a href="/">🏠 Home</a>
+            <a href="/medicines">📋 View Medicines</a>
+            <a href="/add">➕ Add Medicine</a>
+            <a href="/logout" class="logout">🚪 Logout</a>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="card" style="max-width: 600px; margin-left: auto; margin-right: auto;">
+            <h2>🧾 Generate Bill</h2>
+
+            {% if error %}
+                <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+
+            {% if success %}
+                <div class="alert alert-success">
+                    <strong>✅ Bill Generated Successfully!</strong><br><br>
+                    <p><strong>Bill Details:</strong></p>
+                    <ul style="text-align: left; margin: 1rem 0;">
+                        <li>Price per Unit: ₹{{ price | float }}</li>
+                        <li>Quantity Sold: {{ quantity }} unit(s)</li>
+                        <li>Total Amount: <strong>₹{{ total | float }}</strong></li>
+                    </ul>
+                </div>
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <a href="/bill" class="btn btn-primary">🧾 Generate Another Bill</a>
+                    <a href="/medicines" class="btn btn-secondary">📋 View Inventory</a>
+                </div>
+            {% else %}
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="med_id">Medicine ID *</label>
+                        <input type="number" id="med_id" name="med_id" placeholder="Enter medicine ID" required>
+                        <p class="text-muted" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                            <a href="/medicines" style="color: var(--accent-color);">View all medicines →</a>
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity *</label>
+                        <input type="number" id="quantity" name="quantity" placeholder="Enter quantity to sell" min="1" required>
+                    </div>
+
+                    <div class="flex" style="gap: 1rem; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-success" style="flex: 1;">🧾 Generate Bill</button>
+                        <a href="/medicines" class="btn btn-secondary" style="flex: 1; text-align: center;">❌ Cancel</a>
+                    </div>
+                </form>
+
+                <hr style="margin: 2rem 0; border: none; border-top: 1px solid #b8b9be;">
+
+                <div style="background: #f5f7fa; padding: 1.5rem; border-radius: 15px;">
+                    <h3 style="color: var(--text-primary); margin-bottom: 1rem;">ℹ️ How to use:</h3>
+                    <ol style="text-align: left; color: var(--text-secondary); line-height: 1.8;">
+                        <li>Go to <a href="/medicines" style="color: var(--accent-color);">View Medicines</a> and find the medicine ID</li>
+                        <li>Enter the Medicine ID in the form above</li>
+                        <li>Enter the quantity you want to sell</li>
+                        <li>Click "Generate Bill"</li>
+                        <li>The stock will be automatically updated</li>
+                    </ol>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
