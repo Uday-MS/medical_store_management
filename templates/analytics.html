@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Analytics - MedVault Pro{% endblock %}
+{% block page_title %}Analytics & Intelligence{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<!-- Expiry Overview Stats -->
+<div class="stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
+    <div class="stat-card stat-danger">
+        <div class="stat-icon"><span class="material-symbols-outlined">error</span></div>
+        <div class="stat-details"><span class="stat-value">{{ data.get('expired_count',0) }}</span><span class="stat-label">Expired</span></div>
+    </div>
+    <div class="stat-card stat-warning">
+        <div class="stat-icon"><span class="material-symbols-outlined">schedule</span></div>
+        <div class="stat-details"><span class="stat-value">{{ data.get('expiring_30',0) }}</span><span class="stat-label">Expiring &lt;30 Days</span></div>
+    </div>
+    <div class="stat-card stat-info">
+        <div class="stat-icon"><span class="material-symbols-outlined">event</span></div>
+        <div class="stat-details"><span class="stat-value">{{ data.get('expiring_90',0) }}</span><span class="stat-label">Expiring &lt;90 Days</span></div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="analytics-grid">
+    <div class="dashboard-card">
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">trending_up</span>Daily Revenue (7 Days)</h3></div>
+        <div class="card-body"><div class="chart-container"><canvas id="dailyChart"></canvas></div></div>
+    </div>
+    <div class="dashboard-card">
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">bar_chart</span>Monthly Revenue</h3></div>
+        <div class="card-body"><div class="chart-container"><canvas id="monthlyChart"></canvas></div></div>
+    </div>
+</div>
+
+<!-- Rankings Row -->
+<div class="analytics-grid">
+    <div class="dashboard-card">
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--warning)">emoji_events</span>Top Selling Medicines</h3></div>
+        <div class="card-body">
+            {% for med in data.get('top_medicines',[]) %}
+            <div class="top-item">
+                <div style="display:flex;align-items:center;flex:1;min-width:0">
+                    <div class="top-rank {% if loop.index <= 3 %}rank-{{ loop.index }}{% else %}rank-default{% endif %}">{{ loop.index }}</div>
+                    <div class="top-item-info"><div class="top-item-name">{{ med.name }}</div><div class="top-item-detail">{{ med.sold }} units sold</div></div>
+                </div>
+                <div class="top-item-value">₹{{ "%.0f" | format(med.revenue) }}</div>
+            </div>
+            {% else %}<div class="empty-state"><span class="material-symbols-outlined" style="font-size:2rem;color:var(--outline)">analytics</span><p>No sales data yet</p></div>{% endfor %}
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">pie_chart</span>Revenue by Category</h3></div>
+        <div class="card-body"><div class="chart-container"><canvas id="categoryChart"></canvas></div></div>
+    </div>
+</div>
+
+<!-- Top Billers + Expiry Tracking -->
+<div class="analytics-grid">
+    <div class="dashboard-card">
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--medical-green)">person</span>Top Billers</h3></div>
+        <div class="card-body">
+            {% for b in data.get('top_billers',[]) %}
+            <div class="top-item">
+                <div style="display:flex;align-items:center;flex:1;min-width:0">
+                    <div class="top-rank {% if loop.index <= 3 %}rank-{{ loop.index }}{% else %}rank-default{% endif %}">{{ loop.index }}</div>
+                    <div class="top-item-info"><div class="top-item-name">{{ b.name }}</div><div class="top-item-detail">{{ b.bills }} bills</div></div>
+                </div>
+                <div class="top-item-value">₹{{ "%.0f" | format(b.revenue) }}</div>
+            </div>
+            {% else %}<div class="empty-state"><p>No billing data</p></div>{% endfor %}
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--error)">event_busy</span>Expiry Tracker</h3></div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table>
+                    <thead><tr><th>Medicine</th><th>Category</th><th>Stock</th><th>Expiry</th><th>Status</th></tr></thead>
+                    <tbody>
+                        {% for m in data.get('expiry_list',[]) %}
+                        <tr>
+                            <td><strong>{{ m[1] }}</strong></td>
+                            <td><span class="badge badge-info">{{ m[2] }}</span></td>
+                            <td>{{ m[3] }}</td>
+                            <td>{{ m[4] }}</td>
+                            <td>
+                                {% if m[5] is not none and m[5] < 0 %}<span class="expiry-status expiry-expired"><span class="material-symbols-outlined" style="font-size:14px">error</span> Expired</span>
+                                {% elif m[5] is not none and m[5] <= 30 %}<span class="expiry-status expiry-critical"><span class="material-symbols-outlined" style="font-size:14px">warning</span> {{ m[5] }}d</span>
+                                {% elif m[5] is not none %}<span class="expiry-status expiry-safe"><span class="material-symbols-outlined" style="font-size:14px">check_circle</span> {{ m[5] }}d</span>
+                                {% else %}—{% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Inventory Audit Log -->
+<div class="dashboard-card">
+    <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">history</span>Inventory Audit Log</h3></div>
+    <div class="card-body">
+        {% if data.get('inventory_logs') %}
+        <div class="table-responsive">
+            <table>
+                <thead><tr><th>Time</th><th>Medicine</th><th>Action</th><th>Change</th><th>Stock</th><th>By</th><th>Notes</th></tr></thead>
+                <tbody>
+                    {% for log in data.inventory_logs %}
+                    <tr>
+                        <td><span class="log-time">{{ log[7].strftime('%d %b %H:%M') if log[7] else '—' }}</span></td>
+                        <td>{{ log[1] or 'Deleted' }}</td>
+                        <td><span class="log-action log-{{ log[2] }}">{{ log[2] }}</span></td>
+                        <td>{% if log[3] > 0 %}+{% endif %}{{ log[3] }}</td>
+                        <td>{{ log[4] }} → {{ log[5] }}</td>
+                        <td><span class="badge badge-info">{{ log[6] or '—' }}</span></td>
+                        <td class="text-muted">{{ log[8][:30] if log[8] else '—' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <span class="material-symbols-outlined" style="font-size:2.5rem;color:var(--outline)">history</span>
+            <p>No inventory actions logged yet. Actions will be tracked from now on.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const chartColors = {primary:'#00685f',teal:'#008378',green:'#10B981',softTeal:'#99F6E4',warning:'#F59E0B',info:'#3B82F6',error:'#EF4444',border:'#E2E8F0'};
+const chartDefaults = {responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:{color:'#f0f5f2'},ticks:{font:{family:'Inter'}}},x:{grid:{display:false},ticks:{font:{family:'Inter',size:11}}}}};
+
+// Daily Revenue Chart
+const dailyData = {{ data.get('daily_revenue',[])|tojson }};
+if(dailyData.length){
+    new Chart(document.getElementById('dailyChart'),{type:'line',data:{
+        labels:dailyData.map(d=>d.date.slice(5)),
+        datasets:[{data:dailyData.map(d=>d.revenue),borderColor:chartColors.primary,backgroundColor:'rgba(0,104,95,0.06)',fill:true,tension:.4,pointRadius:5,pointBackgroundColor:chartColors.primary,borderWidth:2}]
+    },options:{...chartDefaults,plugins:{...chartDefaults.plugins,tooltip:{callbacks:{label:c=>'₹'+c.raw.toFixed(0)}}}}});
+}
+
+// Monthly Revenue Chart
+const monthlyData = {{ data.get('monthly_revenue',[])|tojson }};
+if(monthlyData.length){
+    new Chart(document.getElementById('monthlyChart'),{type:'bar',data:{
+        labels:monthlyData.map(d=>d.month),
+        datasets:[{data:monthlyData.map(d=>d.revenue),backgroundColor:chartColors.primary,borderRadius:6,borderSkipped:false,maxBarThickness:40}]
+    },options:{...chartDefaults,plugins:{...chartDefaults.plugins,tooltip:{callbacks:{label:c=>'₹'+c.raw.toFixed(0)+' ('+monthlyData[c.dataIndex].bills+' bills)'}}}}});
+}
+
+// Category Doughnut
+const catData = {{ data.get('category_revenue',[])|tojson }};
+if(catData.length){
+    const catColors = [chartColors.primary,chartColors.teal,chartColors.green,chartColors.info,chartColors.warning,'#6366f1'];
+    new Chart(document.getElementById('categoryChart'),{type:'doughnut',data:{
+        labels:catData.map(d=>d.category),datasets:[{data:catData.map(d=>d.revenue),backgroundColor:catColors.slice(0,catData.length),borderWidth:0,hoverOffset:6}]
+    },options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'bottom',labels:{padding:12,usePointStyle:true,font:{family:'Inter',size:12}}}}}});
+}
+</script>
+{% endblock %}

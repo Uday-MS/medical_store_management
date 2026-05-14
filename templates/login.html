@@ -12,7 +12,6 @@
 </head>
 <body class="login-page">
     <div class="login-container">
-        <!-- Left Branding Panel -->
         <div class="login-brand">
             <div class="login-brand-bg">
                 <div class="login-brand-shape shape-1"></div>
@@ -20,80 +19,107 @@
             </div>
             <div class="login-brand-content">
                 <div style="display:flex;align-items:center;gap:1rem;margin-bottom:2rem">
-                    <div class="login-logo-icon">
-                        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;font-size:1.6rem">health_metrics</span>
-                    </div>
+                    <div class="login-logo-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;font-size:1.6rem">health_metrics</span></div>
                     <h1>MedVault <span>Pro</span></h1>
                 </div>
                 <p>The clinical standard for enterprise healthcare management. Access intelligent inventory, precise billing, and secure data streams in one seamless environment.</p>
                 <div class="login-feature-badges">
-                    <div class="login-feature-badge">
-                        <span class="material-symbols-outlined" style="font-size:16px;color:var(--medical-green)">verified_user</span>
-                        Secure Access
-                    </div>
-                    <div class="login-feature-badge">
-                        <span class="material-symbols-outlined" style="font-size:16px;color:var(--info)">security</span>
-                        Encrypted
-                    </div>
-                    <div class="login-feature-badge">
-                        <span class="material-symbols-outlined" style="font-size:16px;color:var(--primary)">inventory_2</span>
-                        Smart Inventory
-                    </div>
+                    <div class="login-feature-badge"><span class="material-symbols-outlined" style="font-size:16px;color:var(--medical-green)">verified_user</span> Secure Access</div>
+                    <div class="login-feature-badge"><span class="material-symbols-outlined" style="font-size:16px;color:var(--info)">security</span> Encrypted</div>
+                    <div class="login-feature-badge"><span class="material-symbols-outlined" style="font-size:16px;color:var(--primary)">inventory_2</span> Smart Inventory</div>
                 </div>
             </div>
         </div>
 
-        <!-- Right Login Panel -->
         <div class="login-form-panel">
             <div class="login-card">
-                <div class="login-logo" style="display:none">
-                    <div class="login-logo-icon">
-                        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">health_metrics</span>
-                    </div>
-                </div>
-
-                <div class="login-header">
+                <div class="login-header" style="text-align:center">
+                    <div class="login-logo-icon" style="margin:0 auto 1rem;display:none" id="mobile-logo"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">health_metrics</span></div>
                     <h2>Sign in to workspace</h2>
-                    <p>Enter your credentials to access your secure dashboard.</p>
+                    <p>Select your role and enter credentials</p>
                 </div>
 
-                {% if error %}
-                    <div class="alert alert-error">{{ error }}</div>
-                {% endif %}
+                <!-- Role Selection Tabs -->
+                <div class="role-tabs" style="display:flex;gap:6px;padding:5px;background:var(--surface-container);border-radius:var(--radius-lg);margin-bottom:1.5rem">
+                    <button class="role-tab active" id="tab-admin" onclick="switchRole('admin')" style="flex:1;padding:.7rem;border:none;border-radius:var(--radius);font-weight:600;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .25s;font-family:inherit;text-transform:uppercase;letter-spacing:.5px;background:var(--surface-lowest);color:var(--primary);box-shadow:var(--shadow-card)">
+                        <span class="material-symbols-outlined" style="font-size:18px">admin_panel_settings</span> Admin
+                    </button>
+                    <button class="role-tab" id="tab-employee" onclick="switchRole('employee')" style="flex:1;padding:.7rem;border:none;border-radius:var(--radius);font-weight:600;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .25s;font-family:inherit;text-transform:uppercase;letter-spacing:.5px;background:transparent;color:var(--on-surface-variant)">
+                        <span class="material-symbols-outlined" style="font-size:18px">badge</span> Employee
+                    </button>
+                </div>
+
+                {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
 
                 <form method="POST" id="login-form">
+                    <input type="hidden" name="login_role" id="login_role" value="{{ selected_role or 'admin' }}">
                     <div class="form-group">
-                        <label for="username">Username</label>
-                        <input type="text" id="username" name="username" placeholder="Enter your username" required autocomplete="username">
+                        <label id="label-user" for="username">{{ 'Employee' if selected_role == 'employee' else 'Admin' }} Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter {{ 'employee' if selected_role == 'employee' else 'admin' }} username" required autocomplete="username">
                     </div>
-
                     <div class="form-group">
                         <label for="password">Password</label>
                         <input type="password" id="password" name="password" placeholder="••••••••••••" required autocomplete="current-password">
                     </div>
-
                     <button type="submit" class="btn btn-primary btn-block btn-login" id="btn-login">
-                        Sign In Securely
+                        <span id="btn-text">Sign In as {{ 'Employee' if selected_role == 'employee' else 'Admin' }}</span>
                         <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>
                     </button>
                 </form>
 
                 <div class="login-footer">
                     <p>Secure login for authorized personnel only</p>
-                    <div class="login-badge">
-                        <span class="material-symbols-outlined" style="font-size:14px">lock</span>
-                        256-bit Encrypted
-                    </div>
+                    <div class="login-badge"><span class="material-symbols-outlined" style="font-size:14px">lock</span> 256-bit Encrypted</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <style>
-        @media(max-width:1023px){
-            .login-logo{display:block!important}
-            .login-header{text-align:center}
+    <script>
+    function switchRole(role) {
+        const tabAdmin = document.getElementById('tab-admin');
+        const tabEmp = document.getElementById('tab-employee');
+        const label = document.getElementById('label-user');
+        const input = document.getElementById('username');
+        const btnText = document.getElementById('btn-text');
+        const hiddenRole = document.getElementById('login_role');
+
+        hiddenRole.value = role;
+
+        if (role === 'admin') {
+            tabAdmin.style.background = 'var(--surface-lowest)';
+            tabAdmin.style.color = 'var(--primary)';
+            tabAdmin.style.boxShadow = 'var(--shadow-card)';
+            tabEmp.style.background = 'transparent';
+            tabEmp.style.color = 'var(--on-surface-variant)';
+            tabEmp.style.boxShadow = 'none';
+            label.textContent = 'Admin Username';
+            input.placeholder = 'Enter admin username';
+            btnText.textContent = 'Sign In as Admin';
+        } else {
+            tabEmp.style.background = 'var(--surface-lowest)';
+            tabEmp.style.color = 'var(--primary)';
+            tabEmp.style.boxShadow = 'var(--shadow-card)';
+            tabAdmin.style.background = 'transparent';
+            tabAdmin.style.color = 'var(--on-surface-variant)';
+            tabAdmin.style.boxShadow = 'none';
+            label.textContent = 'Employee Username';
+            input.placeholder = 'Enter employee username';
+            btnText.textContent = 'Sign In as Employee';
         }
-    </style>
+        input.value = '';
+        document.getElementById('password').value = '';
+        input.focus();
+    }
+
+    // Restore selected tab on page load (e.g. after error)
+    (function() {
+        var selectedRole = document.getElementById('login_role').value;
+        if (selectedRole === 'employee') {
+            switchRole('employee');
+        }
+    })();
+    </script>
+    {% raw %}<style>@media(max-width:1023px){#mobile-logo{display:block!important}.login-header{text-align:center}}</style>{% endraw %}
 </body>
 </html>

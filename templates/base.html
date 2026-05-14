@@ -73,8 +73,14 @@
             </a>
 
             <a href="/admin/billing-history" class="nav-item {% if request.path == '/admin/billing-history' %}active{% endif %}">
-                <span class="material-symbols-outlined nav-icon">analytics</span>
+                <span class="material-symbols-outlined nav-icon">receipt_long</span>
                 <span>Sales History</span>
+            </a>
+
+            <a href="/admin/analytics" class="nav-item {% if request.path == '/admin/analytics' %}active{% endif %}">
+                <span class="material-symbols-outlined nav-icon">analytics</span>
+                <span>Analytics</span>
+                {% if notification_count > 0 %}<span class="notif-badge">{{ notification_count }}</span>{% endif %}
             </a>
             {% endif %}
         </nav>
@@ -97,7 +103,13 @@
                     <h2>{% block page_title %}Dashboard{% endblock %}</h2>
                 </div>
             </div>
-            <div class="topbar-actions">
+            <div class="topbar-actions" style="display:flex;align-items:center;gap:1rem">
+                {% if notification_count > 0 %}
+                <a href="{% if current_role == 'admin' %}/admin/analytics{% else %}/medicines{% endif %}" class="notif-bell" style="position:relative;color:var(--on-surface-variant);cursor:pointer" title="{{ notification_count }} alert(s)">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="notif-dot"></span>
+                </a>
+                {% endif %}
                 <div class="topbar-greeting">
                     Welcome, <strong>{{ current_full_name or current_user }}</strong>
                 </div>
