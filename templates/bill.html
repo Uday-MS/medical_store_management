@@ -3,64 +3,282 @@
 {% block page_title %}Billing{% endblock %}
 
 {% block content %}
-<div class="form-page-container">
-    <div class="dashboard-card">
-        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">receipt_long</span>Generate Bill</h3></div>
-        <div class="card-body">
-            {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
+    <p style="color:var(--on-surface-variant);font-size:.9rem;margin:0">
+        <span class="material-symbols-outlined" style="font-size:16px;vertical-align:text-bottom;margin-right:4px">point_of_sale</span>
+        Point of Sale Terminal
+    </p>
+    <a href="/medicines" class="btn btn-outline btn-small"><span class="material-symbols-outlined" style="font-size:16px">inventory_2</span> View Inventory</a>
+</div>
 
-            {% if success %}
-                <div class="bill-success">
-                    <span class="material-symbols-outlined" style="font-size:3rem;color:var(--medical-green)">check_circle</span>
-                    <h3>Bill Generated Successfully!</h3>
-                    <div class="bill-receipt">
-                        <div class="receipt-header">
-                            <span class="material-symbols-outlined receipt-logo" style="color:var(--primary)">local_hospital</span>
-                            <h4>MedVault Pro</h4>
-                            <p class="text-muted">Bill Receipt</p>
-                        </div>
-                        <div class="receipt-body">
-                            {% if med_name %}<div class="receipt-row"><span>Medicine</span><strong>{{ med_name }}</strong></div>{% endif %}
-                            <div class="receipt-row"><span>Price/Unit</span><strong>₹{{ price | float }}</strong></div>
-                            <div class="receipt-row"><span>Quantity</span><strong>{{ quantity }} unit(s)</strong></div>
-                            <div class="receipt-divider"></div>
-                            <div class="receipt-row receipt-total"><span>Total</span><strong>₹{{ total | float }}</strong></div>
-                        </div>
-                    </div>
-                    <div class="form-actions mt-3" style="justify-content:center">
-                        <a href="/bill" class="btn btn-primary">New Bill</a>
-                        <a href="/medicines" class="btn btn-secondary">Inventory</a>
+{% if success %}
+<!-- ===== BILL SUCCESS STATE ===== -->
+<div class="dashboard-card pos-receipt-card">
+    <div class="card-body" style="padding:2.5rem">
+        <div class="pos-success-header">
+            <div class="pos-success-check">
+                <span class="material-symbols-outlined" style="font-size:2.5rem;color:#fff;font-variation-settings:'FILL' 1">check</span>
+            </div>
+            <h3 class="pos-success-title">Transaction Complete</h3>
+            <p class="text-muted" style="font-size:.85rem">Bill has been generated and inventory updated</p>
+        </div>
+
+        <div class="pos-invoice">
+            <div class="pos-invoice-header">
+                <div class="pos-invoice-brand">
+                    <span class="material-symbols-outlined" style="font-size:1.8rem;color:var(--primary);font-variation-settings:'FILL' 1">local_hospital</span>
+                    <div>
+                        <h4 style="font-family:'Manrope',sans-serif;font-size:1.1rem;font-weight:800;margin:0;color:var(--on-surface)">MedVault Pro</h4>
+                        <span style="font-size:.65rem;color:var(--outline);text-transform:uppercase;letter-spacing:1px;font-weight:600">Official Invoice</span>
                     </div>
                 </div>
-            {% else %}
-                <form method="POST" id="bill-form">
-                    <div class="form-group">
-                        <label for="med_id">Medicine ID</label>
-                        <input type="number" id="med_id" name="med_id" placeholder="Enter medicine ID" required>
-                        <small class="form-hint"><a href="/medicines" style="color:var(--primary)">View all medicines →</a></small>
-                    </div>
-                    <div class="form-group">
-                        <label for="quantity">Quantity</label>
-                        <input type="number" id="quantity" name="quantity" placeholder="Enter quantity to sell" min="1" required>
-                    </div>
-                    <div class="form-actions">
-                        <button type="submit" class="btn btn-success"><span class="material-symbols-outlined" style="font-size:16px">receipt_long</span> Generate Bill</button>
-                        <a href="/medicines" class="btn btn-secondary">Cancel</a>
-                    </div>
-                </form>
-                <div class="info-banner mt-3">
-                    <span class="material-symbols-outlined info-banner-icon" style="color:var(--info)">info</span>
-                    <div class="info-banner-content">
-                        <strong>How to use</strong>
-                        <ol class="help-list">
-                            <li>Go to <a href="/medicines">Inventory</a> and note the medicine ID</li>
-                            <li>Enter the ID and quantity above</li>
-                            <li>Click "Generate Bill" — stock updates automatically</li>
-                        </ol>
-                    </div>
+                <div class="pos-invoice-meta">
+                    <span class="text-muted" style="font-size:.72rem">Date: {{ now if now else 'Today' }}</span>
                 </div>
+            </div>
+
+            <div class="pos-invoice-body">
+                {% if med_name %}
+                <div class="pos-invoice-row">
+                    <div class="pos-row-label">
+                        <span class="material-symbols-outlined" style="font-size:14px;color:var(--primary)">medication</span>
+                        <span>Medicine</span>
+                    </div>
+                    <strong>{{ med_name }}</strong>
+                </div>
+                {% endif %}
+                <div class="pos-invoice-row">
+                    <div class="pos-row-label">
+                        <span class="material-symbols-outlined" style="font-size:14px;color:var(--primary)">payments</span>
+                        <span>Price per Unit</span>
+                    </div>
+                    <strong>₹{{ price | float }}</strong>
+                </div>
+                <div class="pos-invoice-row">
+                    <div class="pos-row-label">
+                        <span class="material-symbols-outlined" style="font-size:14px;color:var(--primary)">shopping_cart</span>
+                        <span>Quantity</span>
+                    </div>
+                    <strong>{{ quantity }} unit(s)</strong>
+                </div>
+                <div class="pos-invoice-divider"></div>
+                <div class="pos-invoice-row pos-invoice-total">
+                    <div class="pos-row-label">
+                        <span class="material-symbols-outlined" style="font-size:16px;color:var(--medical-green);font-variation-settings:'FILL' 1">account_balance_wallet</span>
+                        <span>Total Amount</span>
+                    </div>
+                    <strong class="pos-total-amount">₹{{ total | float }}</strong>
+                </div>
+            </div>
+
+            <div class="pos-invoice-footer">
+                <span class="material-symbols-outlined" style="font-size:13px;color:var(--outline)">verified</span>
+                <span>Verified transaction · Stock updated automatically</span>
+            </div>
+        </div>
+
+        <div class="form-actions mt-3" style="justify-content:center;gap:.75rem">
+            <a href="/bill" class="btn btn-primary"><span class="material-symbols-outlined" style="font-size:16px">add</span> New Bill</a>
+            <a href="/medicines" class="btn btn-secondary"><span class="material-symbols-outlined" style="font-size:16px">inventory_2</span> Inventory</a>
+            {% if current_role == 'admin' %}
+            <a href="/admin/billing-history" class="btn btn-outline"><span class="material-symbols-outlined" style="font-size:16px">history</span> History</a>
             {% endif %}
         </div>
     </div>
 </div>
+
+{% else %}
+<!-- ===== BILL FORM STATE ===== -->
+<div class="pos-layout">
+    <div class="dashboard-card pos-form-card">
+        <div class="card-header">
+            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">point_of_sale</span>New Transaction</h3>
+            <div class="pos-status-dot"></div>
+        </div>
+        <div class="card-body">
+            {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+
+            <form method="POST" id="bill-form">
+                <div class="pos-field-group">
+                    <label for="med_id">
+                        <span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom;color:var(--primary)">medication</span>
+                        Medicine ID
+                    </label>
+                    <div class="pos-input-wrap">
+                        <input type="number" id="med_id" name="med_id" placeholder="Enter medicine ID" required>
+                        <a href="/medicines" class="pos-input-link" title="Browse inventory">
+                            <span class="material-symbols-outlined" style="font-size:16px">open_in_new</span>
+                        </a>
+                    </div>
+                    <small class="form-hint">Enter the ID from the inventory list</small>
+                </div>
+
+                <div class="pos-field-group">
+                    <label for="quantity">
+                        <span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom;color:var(--primary)">shopping_cart</span>
+                        Quantity
+                    </label>
+                    <input type="number" id="quantity" name="quantity" placeholder="Enter quantity to sell" min="1" required>
+                </div>
+
+                <button type="submit" class="btn btn-success btn-block pos-submit-btn">
+                    <span class="material-symbols-outlined" style="font-size:18px">receipt_long</span>
+                    Generate Bill
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="dashboard-card pos-info-card">
+        <div class="card-header">
+            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--info);font-variation-settings:'FILL' 1">help</span>Quick Guide</h3>
+        </div>
+        <div class="card-body">
+            <div class="pos-step">
+                <div class="pos-step-num">1</div>
+                <div class="pos-step-content">
+                    <strong>Find Medicine</strong>
+                    <p>Go to <a href="/medicines" style="color:var(--primary);font-weight:600">Inventory</a> and note the medicine ID</p>
+                </div>
+            </div>
+            <div class="pos-step">
+                <div class="pos-step-num">2</div>
+                <div class="pos-step-content">
+                    <strong>Enter Details</strong>
+                    <p>Type the ID and quantity in the form</p>
+                </div>
+            </div>
+            <div class="pos-step">
+                <div class="pos-step-num">3</div>
+                <div class="pos-step-content">
+                    <strong>Generate Bill</strong>
+                    <p>Click the button — stock updates automatically</p>
+                </div>
+            </div>
+
+            <div class="pos-tip">
+                <span class="material-symbols-outlined" style="font-size:16px;color:var(--warning);font-variation-settings:'FILL' 1">lightbulb</span>
+                <span>Bills are logged with your username for audit tracking</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<style>
+/* ===== POS Terminal Styling ===== */
+.pos-layout {display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;align-items:start}
+@media(max-width:768px){.pos-layout{grid-template-columns:1fr}}
+
+/* Form Card */
+.pos-form-card .card-header {display:flex;align-items:center;justify-content:space-between}
+.pos-status-dot {
+    width:10px;height:10px;background:var(--medical-green);border-radius:50%;
+    box-shadow:0 0 0 3px rgba(16,185,129,.15);
+    animation:statusPulse 2s ease-in-out infinite;
+}
+@keyframes statusPulse {0%,100%{box-shadow:0 0 0 3px rgba(16,185,129,.15)}50%{box-shadow:0 0 0 6px rgba(16,185,129,.08)}}
+
+.pos-field-group {margin-bottom:1.5rem}
+.pos-field-group label {
+    display:flex;align-items:center;gap:5px;
+    font-weight:600;font-size:.72rem;text-transform:uppercase;
+    letter-spacing:.5px;color:var(--on-surface-variant);margin-bottom:.5rem;
+}
+.pos-field-group input {
+    padding:.85rem 1rem;border:1.5px solid var(--outline-variant);
+    border-radius:var(--radius-lg);background:var(--surface-lowest);
+    font-size:1rem;width:100%;box-sizing:border-box;
+    font-family:inherit;transition:all .25s;
+}
+.pos-field-group input:focus {
+    outline:none;border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(0,104,95,.08),0 2px 12px rgba(0,104,95,.06);
+    background:#fff;
+}
+.pos-input-wrap {position:relative}
+.pos-input-wrap input {padding-right:3rem}
+.pos-input-link {
+    position:absolute;right:10px;top:50%;transform:translateY(-50%);
+    color:var(--outline);padding:4px;border-radius:6px;
+    transition:all .2s;display:flex;
+}
+.pos-input-link:hover {color:var(--primary);background:rgba(0,104,95,.06)}
+
+.pos-submit-btn {
+    padding:1rem;font-size:1rem;font-weight:700;margin-top:.5rem;
+    display:flex;align-items:center;justify-content:center;gap:.5rem;
+    border-radius:var(--radius-lg);
+}
+
+/* Steps Guide */
+.pos-step {display:flex;align-items:flex-start;gap:.75rem;margin-bottom:1.25rem}
+.pos-step-num {
+    width:28px;height:28px;min-width:28px;
+    background:linear-gradient(135deg,var(--primary),var(--primary-container));
+    color:#fff;border-radius:50%;font-size:.72rem;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 6px rgba(0,104,95,.2);
+}
+.pos-step-content strong {font-size:.85rem;display:block;margin-bottom:.15rem}
+.pos-step-content p {font-size:.78rem;color:var(--on-surface-variant);margin:0;line-height:1.5}
+.pos-tip {
+    display:flex;align-items:center;gap:.5rem;
+    padding:.75rem 1rem;border-radius:var(--radius-lg);
+    background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.1);
+    font-size:.75rem;color:var(--on-surface-variant);margin-top:1rem;
+}
+
+/* ===== Invoice / Receipt ===== */
+.pos-receipt-card {max-width:580px;margin:0 auto}
+.pos-success-header {text-align:center;margin-bottom:2rem}
+.pos-success-check {
+    width:64px;height:64px;border-radius:50%;margin:0 auto 1rem;
+    background:linear-gradient(135deg,var(--medical-green),#059669);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(16,185,129,.3);
+    animation:checkPop .5s cubic-bezier(.4,0,.2,1);
+}
+@keyframes checkPop {0%{transform:scale(0);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.pos-success-title {font-family:'Manrope',sans-serif;font-size:1.4rem;font-weight:700;margin:.5rem 0 .25rem}
+
+.pos-invoice {
+    background:linear-gradient(135deg,#fff,#fafffe);
+    border:1px solid rgba(0,104,95,.08);border-radius:16px;
+    box-shadow:0 4px 20px rgba(0,104,95,.06);overflow:hidden;
+    position:relative;
+}
+.pos-invoice::before {
+    content:'';position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--primary),var(--medical-green),var(--primary-container));
+}
+.pos-invoice-header {
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.25rem 1.5rem;border-bottom:1px dashed rgba(0,104,95,.1);
+}
+.pos-invoice-brand {display:flex;align-items:center;gap:.75rem}
+
+.pos-invoice-body {padding:1.25rem 1.5rem}
+.pos-invoice-row {
+    display:flex;justify-content:space-between;align-items:center;
+    padding:.65rem 0;font-size:.88rem;
+}
+.pos-row-label {display:flex;align-items:center;gap:.4rem;color:var(--on-surface-variant)}
+.pos-invoice-divider {
+    border:none;border-top:1px dashed rgba(0,104,95,.12);margin:.5rem 0;
+}
+.pos-invoice-total {
+    padding-top:.75rem;
+}
+.pos-total-amount {
+    font-family:'Manrope',sans-serif;font-size:1.5rem;font-weight:800;
+    color:var(--medical-green);
+}
+.pos-invoice-footer {
+    display:flex;align-items:center;justify-content:center;gap:.4rem;
+    padding:.75rem 1.5rem;background:rgba(0,104,95,.02);
+    border-top:1px solid rgba(0,104,95,.06);
+    font-size:.68rem;color:var(--outline);
+}
+</style>
 {% endblock %}

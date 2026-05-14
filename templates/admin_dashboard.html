@@ -3,60 +3,68 @@
 {% block page_title %}Overview{% endblock %}
 
 {% block content %}
-<p style="color:var(--on-surface-variant);margin-bottom:1.5rem;font-size:.95rem">Welcome back. Here's what's happening today.</p>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
+    <div>
+        <p style="color:var(--on-surface-variant);font-size:.95rem;margin:0">Welcome back. Here's what's happening today.</p>
+    </div>
+    <div style="display:flex;gap:.5rem">
+        <a href="/bill" class="btn btn-primary btn-small"><span class="material-symbols-outlined" style="font-size:16px">receipt_long</span> New Bill</a>
+        <a href="/add" class="btn btn-outline btn-small"><span class="material-symbols-outlined" style="font-size:16px">add</span> Add Medicine</a>
+    </div>
+</div>
 
 <div class="stats-grid">
     <div class="stat-card stat-primary">
-        <div class="stat-icon"><span class="material-symbols-outlined">medication</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">medication</span></div>
         <div class="stat-details">
             <span class="stat-value">{{ stats.get('total_medicines', 0) }}</span>
             <span class="stat-label">Total Medicines</span>
         </div>
     </div>
     <div class="stat-card stat-success">
-        <div class="stat-icon"><span class="material-symbols-outlined">payments</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">payments</span></div>
         <div class="stat-details">
             <span class="stat-value">₹{{ "%.0f" | format(stats.get('today_revenue', 0)) }}</span>
             <span class="stat-label">Today's Revenue</span>
         </div>
     </div>
     <div class="stat-card stat-info">
-        <div class="stat-icon"><span class="material-symbols-outlined">receipt_long</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">receipt_long</span></div>
         <div class="stat-details">
             <span class="stat-value">{{ stats.get('today_bills', 0) }}</span>
             <span class="stat-label">Today's Bills</span>
         </div>
     </div>
     <div class="stat-card stat-warning">
-        <div class="stat-icon"><span class="material-symbols-outlined">warning</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">warning</span></div>
         <div class="stat-details">
             <span class="stat-value">{{ stats.get('low_stock', 0) }}</span>
             <span class="stat-label">Low Stock Alerts</span>
         </div>
     </div>
     <div class="stat-card stat-danger">
-        <div class="stat-icon"><span class="material-symbols-outlined">error</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">error</span></div>
         <div class="stat-details">
             <span class="stat-value">{{ stats.get('expired', 0) }}</span>
             <span class="stat-label">Expired Items</span>
         </div>
     </div>
     <div class="stat-card stat-accent">
-        <div class="stat-icon"><span class="material-symbols-outlined">schedule</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">schedule</span></div>
         <div class="stat-details">
             <span class="stat-value">{{ stats.get('expiring_soon', 0) }}</span>
             <span class="stat-label">Expiring Soon</span>
         </div>
     </div>
     <div class="stat-card stat-purple">
-        <div class="stat-icon"><span class="material-symbols-outlined">group</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">group</span></div>
         <div class="stat-details">
             <span class="stat-value">{{ stats.get('total_employees', 0) }}</span>
             <span class="stat-label">Employees</span>
         </div>
     </div>
     <div class="stat-card stat-teal">
-        <div class="stat-icon"><span class="material-symbols-outlined">trending_up</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">trending_up</span></div>
         <div class="stat-details">
             <span class="stat-value">₹{{ "%.0f" | format(stats.get('total_revenue', 0)) }}</span>
             <span class="stat-label">Total Revenue</span>
@@ -67,7 +75,7 @@
 <div class="dashboard-grid">
     <div class="dashboard-card">
         <div class="card-header">
-            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--warning)">warning</span>Low Stock Alerts</h3>
+            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--warning);font-variation-settings:'FILL' 1">warning</span>Low Stock Alerts</h3>
             <a href="/medicines" class="btn btn-small btn-outline">View All</a>
         </div>
         <div class="card-body">
@@ -86,7 +94,7 @@
                 {% endfor %}
             {% else %}
                 <div class="empty-state">
-                    <span class="material-symbols-outlined" style="font-size:2.5rem;color:var(--medical-green)">check_circle</span>
+                    <span class="material-symbols-outlined" style="font-size:2.5rem;color:var(--medical-green);font-variation-settings:'FILL' 1">check_circle</span>
                     <p>All medicines are well-stocked!</p>
                 </div>
             {% endif %}
@@ -95,7 +103,7 @@
 
     <div class="dashboard-card">
         <div class="card-header">
-            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">receipt_long</span>Recent Bills</h3>
+            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">receipt_long</span>Recent Bills</h3>
             <a href="/admin/billing-history" class="btn btn-small btn-outline">View All</a>
         </div>
         <div class="card-body">
@@ -119,21 +127,21 @@
     </div>
 
     <div class="dashboard-card">
-        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">bolt</span>Quick Actions</h3></div>
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">bolt</span>Quick Actions</h3></div>
         <div class="card-body">
             <div class="quick-actions-grid">
-                <a href="/add" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--primary)">add_circle</span><span class="qa-label">Add Medicine</span></a>
-                <a href="/bill" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--medical-green)">receipt_long</span><span class="qa-label">Generate Bill</span></a>
-                <a href="/medicines" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--info)">inventory_2</span><span class="qa-label">Inventory</span></a>
-                <a href="/admin/employees" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--primary-container)">group</span><span class="qa-label">Manage Staff</span></a>
-                <a href="/admin/billing-history" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--warning)">analytics</span><span class="qa-label">Sales History</span></a>
+                <a href="/add" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--primary);font-variation-settings:'FILL' 1">add_circle</span><span class="qa-label">Add Medicine</span></a>
+                <a href="/bill" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--medical-green);font-variation-settings:'FILL' 1">receipt_long</span><span class="qa-label">Generate Bill</span></a>
+                <a href="/medicines" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--info);font-variation-settings:'FILL' 1">inventory_2</span><span class="qa-label">Inventory</span></a>
+                <a href="/admin/employees" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--primary-container);font-variation-settings:'FILL' 1">group</span><span class="qa-label">Manage Staff</span></a>
+                <a href="/admin/billing-history" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--warning);font-variation-settings:'FILL' 1">analytics</span><span class="qa-label">Sales History</span></a>
                 <a href="/medicines" class="quick-action"><span class="material-symbols-outlined qa-icon" style="color:var(--outline)">search</span><span class="qa-label">Search</span></a>
             </div>
         </div>
     </div>
 
     <div class="dashboard-card">
-        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">category</span>Categories</h3></div>
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">category</span>Categories</h3></div>
         <div class="card-body">
             {% if stats.get('categories') %}
                 {% for cat in stats.categories %}

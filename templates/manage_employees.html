@@ -3,14 +3,29 @@
 {% block page_title %}Staff Management{% endblock %}
 
 {% block content %}
+<div style="margin-bottom:1.5rem">
+    <p style="color:var(--on-surface-variant);font-size:.9rem;margin:0">Add and manage employee accounts</p>
+</div>
+
 <div class="page-layout-split">
     <div class="dashboard-card">
-        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">person_add</span>Add Employee</h3></div>
+        <div class="card-header">
+            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">person_add</span>Add Employee</h3>
+        </div>
         <div class="card-body">
             <form method="POST" action="/admin/employees/add" id="add-employee-form">
-                <div class="form-group"><label for="full_name">Full Name</label><input type="text" id="full_name" name="full_name" placeholder="e.g., John Doe" required></div>
-                <div class="form-group"><label for="username">Username</label><input type="text" id="username" name="username" placeholder="e.g., john_doe" required></div>
-                <div class="form-group"><label for="password">Password</label><input type="password" id="password" name="password" placeholder="Create a password" required minlength="4"></div>
+                <div class="form-group">
+                    <label for="full_name"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">badge</span> Full Name</label>
+                    <input type="text" id="full_name" name="full_name" placeholder="e.g., John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="username"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">person</span> Username</label>
+                    <input type="text" id="username" name="username" placeholder="e.g., john_doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="password"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">lock</span> Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required minlength="4">
+                </div>
                 <button type="submit" class="btn btn-primary btn-block mt-2"><span class="material-symbols-outlined" style="font-size:16px">person_add</span> Add Employee</button>
             </form>
         </div>
@@ -18,7 +33,7 @@
 
     <div class="dashboard-card" style="flex:2">
         <div class="card-header">
-            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">group</span>Employee List</h3>
+            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">group</span>Employee List</h3>
             <span class="badge badge-info">{{ employees | length }} total</span>
         </div>
         <div class="card-body">
@@ -30,7 +45,7 @@
                         <tbody>
                             {% for emp in employees %}
                             <tr>
-                                <td><strong>#{{ emp[0] }}</strong></td>
+                                <td><span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:.82rem;color:var(--primary);background:rgba(0,104,95,.05);padding:.2rem .5rem;border-radius:6px">#{{ emp[0] }}</span></td>
                                 <td><div class="user-cell"><div class="user-cell-avatar">{{ emp[2][0] | upper if emp[2] else 'E' }}</div><span>{{ emp[2] or emp[1] }}</span></div></td>
                                 <td><code>{{ emp[1] }}</code></td>
                                 <td>{{ emp[4].strftime('%d %b %Y') if emp[4] else 'N/A' }}</td>
@@ -42,8 +57,8 @@
                 </div>
             {% else %}
                 <div class="empty-state">
-                    <span class="material-symbols-outlined" style="font-size:3rem;color:var(--outline)">group</span>
-                    <p>No employees added yet</p>
+                    <span class="material-symbols-outlined" style="font-size:3.5rem;color:var(--outline);opacity:.5">group</span>
+                    <p style="margin-top:.75rem">No employees added yet</p>
                 </div>
             {% endif %}
         </div>

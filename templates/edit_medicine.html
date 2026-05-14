@@ -5,21 +5,43 @@
 {% block content %}
 <div class="form-page-container">
     <div class="dashboard-card">
-        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">edit</span>Edit Medicine #{{ med[0] }}</h3></div>
+        <div class="card-header">
+            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">edit</span>Edit Medicine #{{ med[0] }}</h3>
+            <span class="badge badge-info">Editing</span>
+        </div>
         <div class="card-body">
             {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
             <form method="POST" id="edit-medicine-form">
                 <div class="form-row">
-                    <div class="form-group"><label for="name">Medicine Name</label><input type="text" id="name" name="name" value="{{ med[1] }}" required></div>
-                    <div class="form-group"><label for="category">Category</label><input type="text" id="category" name="category" value="{{ med[2] }}" required></div>
+                    <div class="form-group">
+                        <label for="name"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">medication</span> Medicine Name</label>
+                        <input type="text" id="name" name="name" value="{{ med[1] }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">category</span> Category</label>
+                        <input type="text" id="category" name="category" value="{{ med[2] }}" required>
+                    </div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label for="price">Price (₹)</label><input type="number" step="0.01" id="price" name="price" value="{{ med[3] }}" required></div>
-                    <div class="form-group"><label for="quantity">Quantity</label><input type="number" id="quantity" name="quantity" value="{{ med[4] }}" required></div>
+                    <div class="form-group">
+                        <label for="price"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">payments</span> Price (₹)</label>
+                        <input type="number" step="0.01" id="price" name="price" value="{{ med[3] }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">inventory_2</span> Quantity</label>
+                        <input type="number" id="quantity" name="quantity" value="{{ med[4] }}" required>
+                    </div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label for="expiry_date">Expiry Date</label><input type="date" id="expiry_date" name="expiry_date" value="{{ med[5] if med[5] else '' }}"></div>
-                    <div class="form-group"><label for="threshold_quantity">Low Stock Threshold</label><input type="number" id="threshold_quantity" name="threshold_quantity" value="{{ med[7] if med[7] else 10 }}"><small class="form-hint">Alert when stock falls below this</small></div>
+                    <div class="form-group">
+                        <label for="expiry_date"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">event</span> Expiry Date</label>
+                        <input type="date" id="expiry_date" name="expiry_date" value="{{ med[5] if med[5] else '' }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="threshold_quantity"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">warning</span> Low Stock Threshold</label>
+                        <input type="number" id="threshold_quantity" name="threshold_quantity" value="{{ med[7] if med[7] else 10 }}">
+                        <small class="form-hint">Alert when stock falls below this</small>
+                    </div>
                 </div>
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary"><span class="material-symbols-outlined" style="font-size:16px">save</span> Update Medicine</button>

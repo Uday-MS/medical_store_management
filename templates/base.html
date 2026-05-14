@@ -39,23 +39,23 @@
 
             {% if current_role == 'admin' %}
             <a href="/admin/dashboard" class="nav-item {% if request.path == '/admin/dashboard' %}active{% endif %}">
-                <span class="material-symbols-outlined nav-icon">dashboard</span>
+                <span class="material-symbols-outlined nav-icon" style="font-variation-settings:'FILL' {% if request.path == '/admin/dashboard' %}1{% else %}0{% endif %}">dashboard</span>
                 <span>Dashboard</span>
             </a>
             {% else %}
             <a href="/employee/dashboard" class="nav-item {% if request.path == '/employee/dashboard' %}active{% endif %}">
-                <span class="material-symbols-outlined nav-icon">dashboard</span>
+                <span class="material-symbols-outlined nav-icon" style="font-variation-settings:'FILL' {% if request.path == '/employee/dashboard' %}1{% else %}0{% endif %}">dashboard</span>
                 <span>Dashboard</span>
             </a>
             {% endif %}
 
-            <a href="/medicines" class="nav-item {% if request.path == '/medicines' %}active{% endif %}">
-                <span class="material-symbols-outlined nav-icon">inventory_2</span>
+            <a href="/medicines" class="nav-item {% if request.path == '/medicines' or request.path.startswith('/edit/') %}active{% endif %}">
+                <span class="material-symbols-outlined nav-icon" style="font-variation-settings:'FILL' {% if request.path == '/medicines' %}1{% else %}0{% endif %}">inventory_2</span>
                 <span>Inventory</span>
             </a>
 
             <a href="/bill" class="nav-item {% if request.path == '/bill' %}active{% endif %}">
-                <span class="material-symbols-outlined nav-icon">receipt_long</span>
+                <span class="material-symbols-outlined nav-icon" style="font-variation-settings:'FILL' {% if request.path == '/bill' %}1{% else %}0{% endif %}">receipt_long</span>
                 <span>Billing</span>
             </a>
 
@@ -63,22 +63,22 @@
             <div class="nav-section-title">Administration</div>
 
             <a href="/add" class="nav-item {% if request.path == '/add' %}active{% endif %}">
-                <span class="material-symbols-outlined nav-icon">add_circle</span>
+                <span class="material-symbols-outlined nav-icon" style="font-variation-settings:'FILL' {% if request.path == '/add' %}1{% else %}0{% endif %}">add_circle</span>
                 <span>Add Medicine</span>
             </a>
 
             <a href="/admin/employees" class="nav-item {% if request.path == '/admin/employees' %}active{% endif %}">
-                <span class="material-symbols-outlined nav-icon">group</span>
+                <span class="material-symbols-outlined nav-icon" style="font-variation-settings:'FILL' {% if request.path == '/admin/employees' %}1{% else %}0{% endif %}">group</span>
                 <span>Staff</span>
             </a>
 
             <a href="/admin/billing-history" class="nav-item {% if request.path == '/admin/billing-history' %}active{% endif %}">
-                <span class="material-symbols-outlined nav-icon">receipt_long</span>
+                <span class="material-symbols-outlined nav-icon" style="font-variation-settings:'FILL' {% if request.path == '/admin/billing-history' %}1{% else %}0{% endif %}">receipt_long</span>
                 <span>Sales History</span>
             </a>
 
             <a href="/admin/analytics" class="nav-item {% if request.path == '/admin/analytics' %}active{% endif %}">
-                <span class="material-symbols-outlined nav-icon">analytics</span>
+                <span class="material-symbols-outlined nav-icon" style="font-variation-settings:'FILL' {% if request.path == '/admin/analytics' %}1{% else %}0{% endif %}">analytics</span>
                 <span>Analytics</span>
                 {% if notification_count > 0 %}<span class="notif-badge">{{ notification_count }}</span>{% endif %}
             </a>
@@ -105,8 +105,8 @@
             </div>
             <div class="topbar-actions" style="display:flex;align-items:center;gap:1rem">
                 {% if notification_count > 0 %}
-                <a href="{% if current_role == 'admin' %}/admin/analytics{% else %}/medicines{% endif %}" class="notif-bell" style="position:relative;color:var(--on-surface-variant);cursor:pointer" title="{{ notification_count }} alert(s)">
-                    <span class="material-symbols-outlined">notifications</span>
+                <a href="{% if current_role == 'admin' %}/admin/analytics{% else %}/medicines{% endif %}" class="notif-bell" style="position:relative;color:var(--on-surface-variant);cursor:pointer;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:var(--radius-lg);background:rgba(0,104,95,.04);transition:all .25s" title="{{ notification_count }} alert(s)">
+                    <span class="material-symbols-outlined" style="font-size:1.2rem">notifications</span>
                     <span class="notif-dot"></span>
                 </a>
                 {% endif %}

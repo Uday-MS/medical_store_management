@@ -9,49 +9,290 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+    /* ===== LOGIN PAGE PREMIUM OVERHAUL ===== */
+    .login-page {
+        background: linear-gradient(135deg, #f0fdf9 0%, #e8f5f0 30%, #f5faf8 60%, #ecfdf5 100%);
+        position: relative;
+        overflow: hidden;
+    }
+    .login-page::before {
+        content:'';position:absolute;top:-40%;right:-20%;width:80vw;height:80vw;
+        background:radial-gradient(circle,rgba(0,131,120,.07) 0%,transparent 70%);
+        border-radius:50%;pointer-events:none;z-index:0;
+    }
+    .login-page::after {
+        content:'';position:absolute;bottom:-30%;left:-15%;width:70vw;height:70vw;
+        background:radial-gradient(circle,rgba(16,185,129,.06) 0%,transparent 65%);
+        border-radius:50%;pointer-events:none;z-index:0;
+    }
+
+    /* Floating Medical Icons */
+    .login-floating-icons {position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+    .float-icon {
+        position:absolute;opacity:.06;font-size:2.5rem;color:var(--primary);
+        animation:floatDrift 20s ease-in-out infinite;
+    }
+    .float-icon:nth-child(1){top:8%;left:5%;animation-delay:0s;font-size:2rem}
+    .float-icon:nth-child(2){top:15%;right:8%;animation-delay:-4s;font-size:3rem}
+    .float-icon:nth-child(3){top:45%;left:3%;animation-delay:-8s;font-size:2.2rem}
+    .float-icon:nth-child(4){bottom:20%;left:12%;animation-delay:-12s;font-size:2.8rem}
+    .float-icon:nth-child(5){bottom:10%;right:5%;animation-delay:-6s;font-size:2rem}
+    .float-icon:nth-child(6){top:70%;right:12%;animation-delay:-16s;font-size:2.4rem}
+    .float-icon:nth-child(7){top:30%;left:48%;animation-delay:-10s;font-size:1.8rem}
+    .float-icon:nth-child(8){bottom:35%;right:25%;animation-delay:-3s;font-size:2rem}
+
+    @keyframes floatDrift {
+        0%,100%{transform:translateY(0) rotate(0deg)}
+        25%{transform:translateY(-18px) rotate(5deg)}
+        50%{transform:translateY(-8px) rotate(-3deg)}
+        75%{transform:translateY(-22px) rotate(4deg)}
+    }
+
+    /* Container */
+    .login-container {position:relative;z-index:2;display:flex;min-height:100vh}
+
+    /* LEFT BRAND PANEL */
+    .login-brand {
+        display:none;width:55%;position:relative;overflow:hidden;
+        background:linear-gradient(160deg,#00685f 0%,#008378 40%,#059669 100%);
+        align-items:center;justify-content:center;padding:4rem;
+    }
+    .login-brand::before {
+        content:'';position:absolute;inset:0;
+        background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        z-index:1;
+    }
+    .login-brand-bg {position:absolute;inset:0;z-index:0}
+    .login-brand-shape {position:absolute;border-radius:50%;filter:blur(80px)}
+    .shape-1 {width:50%;height:50%;background:rgba(153,246,228,.3);top:-10%;left:-10%}
+    .shape-2 {width:60%;height:60%;background:rgba(255,255,255,.08);bottom:-10%;right:-10%}
+    .shape-3 {width:30%;height:30%;background:rgba(16,185,129,.25);top:50%;left:60%;filter:blur(60px)}
+
+    .login-brand-content {position:relative;z-index:10;max-width:520px;color:#fff}
+    .login-brand-content h1 {
+        font-family:'Manrope',sans-serif;font-size:2.8rem;font-weight:800;
+        color:#fff;letter-spacing:-1.5px;margin-bottom:.5rem;line-height:1.1;
+    }
+    .login-brand-content h1 span {
+        display:block;font-size:1.1rem;font-weight:600;color:rgba(255,255,255,.7);
+        letter-spacing:2px;text-transform:uppercase;margin-top:.5rem;
+    }
+    .login-brand-content p {font-size:1.05rem;color:rgba(255,255,255,.8);line-height:1.8;margin:1.5rem 0 2rem}
+
+    .login-feature-badges {display:flex;flex-wrap:wrap;gap:.6rem}
+    .login-feature-badge {
+        display:flex;align-items:center;gap:.4rem;
+        background:rgba(255,255,255,.12);backdrop-filter:blur(12px);
+        -webkit-backdrop-filter:blur(12px);
+        padding:.5rem 1rem;border-radius:24px;
+        border:1px solid rgba(255,255,255,.15);
+        font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;
+        transition:all .3s;
+    }
+    .login-feature-badge:hover {background:rgba(255,255,255,.2);transform:translateY(-2px)}
+    .login-feature-badge .material-symbols-outlined {font-size:16px;color:rgba(255,255,255,.9)}
+
+    /* Brand floating elements */
+    .brand-float {position:absolute;z-index:2;opacity:.12;color:#fff}
+    .brand-float-1 {top:12%;right:15%;font-size:4rem;animation:brandFloat 8s ease-in-out infinite}
+    .brand-float-2 {bottom:18%;left:8%;font-size:3.5rem;animation:brandFloat 10s ease-in-out infinite 2s}
+    .brand-float-3 {top:60%;right:8%;font-size:3rem;animation:brandFloat 12s ease-in-out infinite 4s}
+    @keyframes brandFloat {0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-15px) scale(1.05)}}
+
+    .brand-stat-strip {
+        display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;
+        border-top:1px solid rgba(255,255,255,.15);
+    }
+    .brand-stat {text-align:center}
+    .brand-stat-value {font-family:'Manrope',sans-serif;font-size:1.6rem;font-weight:800;color:#fff}
+    .brand-stat-label {font-size:.65rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+
+    /* RIGHT FORM PANEL */
+    .login-form-panel {
+        width:100%;display:flex;align-items:center;justify-content:center;
+        padding:2rem 3rem;position:relative;
+        background:rgba(255,255,255,.6);
+        backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    }
+    .login-card {width:100%;max-width:420px;animation:cardFadeIn .6s ease-out}
+    @keyframes cardFadeIn {from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+    .login-header {margin-bottom:2rem}
+    .login-header h2 {font-family:'Manrope',sans-serif;font-size:1.6rem;font-weight:700;margin-bottom:.4rem;color:var(--on-surface)}
+    .login-header p {color:var(--on-surface-variant);font-size:.9rem}
+
+    .login-logo-icon {
+        width:56px;height:56px;margin:0 auto 1rem;
+        background:linear-gradient(135deg,var(--primary),var(--primary-container));
+        border-radius:16px;display:flex;align-items:center;justify-content:center;
+        color:#fff;font-size:1.8rem;
+        box-shadow:0 8px 24px rgba(0,104,95,.25),0 0 0 4px rgba(0,104,95,.06);
+        transition:transform .3s;
+    }
+    .login-logo-icon:hover {transform:scale(1.05) rotate(-3deg)}
+
+    /* Role Tabs */
+    .role-tabs-container {
+        display:flex;gap:6px;padding:5px;
+        background:var(--surface-container);
+        border-radius:var(--radius-lg);margin-bottom:1.5rem;
+        position:relative;
+    }
+    .role-tab {
+        flex:1;padding:.75rem;border:none;border-radius:var(--radius);
+        font-weight:600;font-size:.82rem;cursor:pointer;
+        display:flex;align-items:center;justify-content:center;gap:6px;
+        transition:all .3s cubic-bezier(.4,0,.2,1);
+        font-family:inherit;text-transform:uppercase;letter-spacing:.5px;
+        background:transparent;color:var(--on-surface-variant);
+        position:relative;z-index:1;
+    }
+    .role-tab.active {
+        background:var(--surface-lowest);color:var(--primary);
+        box-shadow:0 2px 8px rgba(0,104,95,.1),0 1px 3px rgba(0,0,0,.06);
+    }
+    .role-tab:hover:not(.active) {color:var(--primary);background:rgba(0,104,95,.04)}
+
+    /* Form inputs */
+    .login-form .form-group {margin-bottom:1.25rem;position:relative}
+    .login-form .form-group label {
+        margin-bottom:.4rem;font-weight:600;font-size:.72rem;
+        color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:.5px;
+        display:flex;align-items:center;gap:4px;
+    }
+    .login-form .form-group input {
+        padding:.8rem 1rem;border:1.5px solid var(--outline-variant);
+        border-radius:var(--radius-lg);background:var(--surface-lowest);
+        color:var(--on-surface);font-size:.95rem;transition:all .25s;
+        font-family:inherit;width:100%;box-sizing:border-box;
+    }
+    .login-form .form-group input:focus {
+        outline:none;border-color:var(--primary);
+        box-shadow:0 0 0 4px rgba(0,104,95,.08),0 2px 8px rgba(0,104,95,.06);
+        background:#fff;
+    }
+    .login-form .form-group input:hover:not(:focus) {border-color:var(--outline)}
+
+    /* CTA Button */
+    .btn-login {
+        padding:.9rem 1.2rem;font-size:.95rem;margin-top:.75rem;
+        background:linear-gradient(135deg,var(--primary) 0%,var(--primary-container) 100%);
+        box-shadow:0 4px 14px rgba(0,104,95,.25),0 2px 6px rgba(0,104,95,.1);
+        border-radius:var(--radius-lg);color:#fff;font-weight:700;
+        transition:all .3s cubic-bezier(.4,0,.2,1);
+        position:relative;overflow:hidden;
+    }
+    .btn-login::before {
+        content:'';position:absolute;inset:0;
+        background:linear-gradient(135deg,transparent 0%,rgba(255,255,255,.15) 100%);
+        opacity:0;transition:opacity .3s;
+    }
+    .btn-login:hover {
+        transform:translateY(-2px);
+        box-shadow:0 8px 24px rgba(0,104,95,.3),0 4px 8px rgba(0,104,95,.15);
+    }
+    .btn-login:hover::before {opacity:1}
+    .btn-login:active {transform:translateY(0);box-shadow:0 2px 8px rgba(0,104,95,.2)}
+
+    /* Footer */
+    .login-footer {text-align:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border-light)}
+    .login-footer p {font-size:.75rem;color:var(--outline);margin-bottom:.6rem}
+    .login-badge {
+        display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;
+        color:var(--outline);background:var(--surface-container);
+        padding:5px 14px;border-radius:20px;
+        border:1px solid var(--border-light);
+    }
+
+    /* Error alert animation */
+    .alert-error {animation:shakeError .4s ease-in-out}
+    @keyframes shakeError {0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+    /* Responsive */
+    @media(min-width:1024px){
+        .login-brand{display:flex}
+        .login-form-panel{width:45%;background:rgba(255,255,255,.85);border-left:none}
+    }
+    @media(max-width:1023px){
+        #mobile-logo{display:block!important}
+        .login-header{text-align:center}
+        .login-form-panel{padding:2rem 1.5rem}
+    }
+    </style>
 </head>
 <body class="login-page">
+    <!-- Floating background icons -->
+    <div class="login-floating-icons">
+        <span class="material-symbols-outlined float-icon">medication</span>
+        <span class="material-symbols-outlined float-icon">vaccines</span>
+        <span class="material-symbols-outlined float-icon">health_metrics</span>
+        <span class="material-symbols-outlined float-icon">local_pharmacy</span>
+        <span class="material-symbols-outlined float-icon">monitor_heart</span>
+        <span class="material-symbols-outlined float-icon">clinical_notes</span>
+        <span class="material-symbols-outlined float-icon">add_circle</span>
+        <span class="material-symbols-outlined float-icon">ecg_heart</span>
+    </div>
+
     <div class="login-container">
+        <!-- LEFT BRAND PANEL -->
         <div class="login-brand">
             <div class="login-brand-bg">
                 <div class="login-brand-shape shape-1"></div>
                 <div class="login-brand-shape shape-2"></div>
+                <div class="login-brand-shape shape-3"></div>
             </div>
+            <!-- Floating brand decorations -->
+            <span class="material-symbols-outlined brand-float brand-float-1" style="font-variation-settings:'FILL' 1">local_hospital</span>
+            <span class="material-symbols-outlined brand-float brand-float-2" style="font-variation-settings:'FILL' 1">vaccines</span>
+            <span class="material-symbols-outlined brand-float brand-float-3" style="font-variation-settings:'FILL' 1">monitoring</span>
+
             <div class="login-brand-content">
-                <div style="display:flex;align-items:center;gap:1rem;margin-bottom:2rem">
-                    <div class="login-logo-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;font-size:1.6rem">health_metrics</span></div>
-                    <h1>MedVault <span>Pro</span></h1>
+                <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem">
+                    <div class="login-logo-icon" style="box-shadow:0 8px 24px rgba(0,0,0,.2),0 0 0 4px rgba(255,255,255,.15)">
+                        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;font-size:1.6rem">health_metrics</span>
+                    </div>
                 </div>
+                <h1>MedVault<span>Enterprise Healthcare Platform</span></h1>
                 <p>The clinical standard for enterprise healthcare management. Access intelligent inventory, precise billing, and secure data streams in one seamless environment.</p>
                 <div class="login-feature-badges">
-                    <div class="login-feature-badge"><span class="material-symbols-outlined" style="font-size:16px;color:var(--medical-green)">verified_user</span> Secure Access</div>
-                    <div class="login-feature-badge"><span class="material-symbols-outlined" style="font-size:16px;color:var(--info)">security</span> Encrypted</div>
-                    <div class="login-feature-badge"><span class="material-symbols-outlined" style="font-size:16px;color:var(--primary)">inventory_2</span> Smart Inventory</div>
+                    <div class="login-feature-badge"><span class="material-symbols-outlined">verified_user</span> Secure Access</div>
+                    <div class="login-feature-badge"><span class="material-symbols-outlined">security</span> Encrypted</div>
+                    <div class="login-feature-badge"><span class="material-symbols-outlined">inventory_2</span> Smart Inventory</div>
+                    <div class="login-feature-badge"><span class="material-symbols-outlined">analytics</span> Analytics</div>
+                </div>
+                <div class="brand-stat-strip">
+                    <div class="brand-stat"><div class="brand-stat-value">99.9%</div><div class="brand-stat-label">Uptime</div></div>
+                    <div class="brand-stat"><div class="brand-stat-value">256-bit</div><div class="brand-stat-label">Encryption</div></div>
+                    <div class="brand-stat"><div class="brand-stat-value">HIPAA</div><div class="brand-stat-label">Compliant</div></div>
                 </div>
             </div>
         </div>
 
+        <!-- RIGHT FORM PANEL -->
         <div class="login-form-panel">
             <div class="login-card">
                 <div class="login-header" style="text-align:center">
-                    <div class="login-logo-icon" style="margin:0 auto 1rem;display:none" id="mobile-logo"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">health_metrics</span></div>
+                    <div class="login-logo-icon" style="display:none" id="mobile-logo">
+                        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">health_metrics</span>
+                    </div>
                     <h2>Sign in to workspace</h2>
                     <p>Select your role and enter credentials</p>
                 </div>
 
                 <!-- Role Selection Tabs -->
-                <div class="role-tabs" style="display:flex;gap:6px;padding:5px;background:var(--surface-container);border-radius:var(--radius-lg);margin-bottom:1.5rem">
-                    <button class="role-tab active" id="tab-admin" onclick="switchRole('admin')" style="flex:1;padding:.7rem;border:none;border-radius:var(--radius);font-weight:600;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .25s;font-family:inherit;text-transform:uppercase;letter-spacing:.5px;background:var(--surface-lowest);color:var(--primary);box-shadow:var(--shadow-card)">
+                <div class="role-tabs-container">
+                    <button class="role-tab active" id="tab-admin" onclick="switchRole('admin')">
                         <span class="material-symbols-outlined" style="font-size:18px">admin_panel_settings</span> Admin
                     </button>
-                    <button class="role-tab" id="tab-employee" onclick="switchRole('employee')" style="flex:1;padding:.7rem;border:none;border-radius:var(--radius);font-weight:600;font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .25s;font-family:inherit;text-transform:uppercase;letter-spacing:.5px;background:transparent;color:var(--on-surface-variant)">
+                    <button class="role-tab" id="tab-employee" onclick="switchRole('employee')">
                         <span class="material-symbols-outlined" style="font-size:18px">badge</span> Employee
                     </button>
                 </div>
 
                 {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
 
-                <form method="POST" id="login-form">
+                <form method="POST" id="login-form" class="login-form">
                     <input type="hidden" name="login_role" id="login_role" value="{{ selected_role or 'admin' }}">
                     <div class="form-group">
                         <label id="label-user" for="username">{{ 'Employee' if selected_role == 'employee' else 'Admin' }} Username</label>
@@ -87,22 +328,14 @@
         hiddenRole.value = role;
 
         if (role === 'admin') {
-            tabAdmin.style.background = 'var(--surface-lowest)';
-            tabAdmin.style.color = 'var(--primary)';
-            tabAdmin.style.boxShadow = 'var(--shadow-card)';
-            tabEmp.style.background = 'transparent';
-            tabEmp.style.color = 'var(--on-surface-variant)';
-            tabEmp.style.boxShadow = 'none';
+            tabAdmin.classList.add('active');
+            tabEmp.classList.remove('active');
             label.textContent = 'Admin Username';
             input.placeholder = 'Enter admin username';
             btnText.textContent = 'Sign In as Admin';
         } else {
-            tabEmp.style.background = 'var(--surface-lowest)';
-            tabEmp.style.color = 'var(--primary)';
-            tabEmp.style.boxShadow = 'var(--shadow-card)';
-            tabAdmin.style.background = 'transparent';
-            tabAdmin.style.color = 'var(--on-surface-variant)';
-            tabAdmin.style.boxShadow = 'none';
+            tabEmp.classList.add('active');
+            tabAdmin.classList.remove('active');
             label.textContent = 'Employee Username';
             input.placeholder = 'Enter employee username';
             btnText.textContent = 'Sign In as Employee';
@@ -120,6 +353,5 @@
         }
     })();
     </script>
-    {% raw %}<style>@media(max-width:1023px){#mobile-logo{display:block!important}.login-header{text-align:center}}</style>{% endraw %}
 </body>
 </html>

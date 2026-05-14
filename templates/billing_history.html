@@ -3,45 +3,88 @@
 {% block page_title %}Sales History{% endblock %}
 
 {% block content %}
-<div class="stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem">
+    <p style="color:var(--on-surface-variant);font-size:.9rem;margin:0">
+        <span class="material-symbols-outlined" style="font-size:16px;vertical-align:text-bottom;margin-right:4px">analytics</span>
+        Complete transaction records & revenue tracking
+    </p>
+    <a href="/bill" class="btn btn-primary btn-small"><span class="material-symbols-outlined" style="font-size:16px">add</span> New Bill</a>
+</div>
+
+<div class="stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
     <div class="stat-card stat-success">
-        <div class="stat-icon"><span class="material-symbols-outlined">payments</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">payments</span></div>
         <div class="stat-details"><span class="stat-value">₹{{ "%.0f" | format(total_revenue or 0) }}</span><span class="stat-label">Total Revenue</span></div>
     </div>
     <div class="stat-card stat-primary">
-        <div class="stat-icon"><span class="material-symbols-outlined">receipt_long</span></div>
-        <div class="stat-details"><span class="stat-value">{{ total_bills or 0 }}</span><span class="stat-label">Total Bills</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">receipt_long</span></div>
+        <div class="stat-details"><span class="stat-value">{{ total_bills or 0 }}</span><span class="stat-label">Total Transactions</span></div>
     </div>
+    {% if total_bills and total_revenue %}
+    <div class="stat-card stat-info">
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">trending_up</span></div>
+        <div class="stat-details"><span class="stat-value">₹{{ "%.0f" | format(total_revenue / total_bills) }}</span><span class="stat-label">Avg. per Bill</span></div>
+    </div>
+    {% endif %}
 </div>
 
 <div class="dashboard-card">
-    <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">analytics</span>All Bills</h3></div>
+    <div class="card-header">
+        <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">receipt_long</span>Transaction Log</h3>
+        {% if bills %}<span class="badge badge-info">{{ bills | length }} records</span>{% endif %}
+    </div>
     <div class="card-body">
         {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
         {% if bills %}
             <div class="table-responsive">
                 <table>
-                    <thead><tr><th>Bill ID</th><th>Medicine</th><th>Category</th><th>Qty</th><th>Total</th><th>Date</th><th>Billed By</th></tr></thead>
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Medicine</th>
+                            <th>Category</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                            <th>Billed By</th>
+                        </tr>
+                    </thead>
                     <tbody>
                         {% for bill in bills %}
                         <tr>
-                            <td><strong>#{{ bill[0] }}</strong></td>
-                            <td>{{ bill[1] or 'Deleted' }}</td>
-                            <td>{{ bill[2] or '—' }}</td>
-                            <td>{{ bill[3] }}</td>
-                            <td><strong>₹{{ "%.2f" | format(bill[4]) }}</strong></td>
-                            <td>{{ bill[5] }}</td>
-                            <td>{% if bill[6] %}<span class="badge badge-info">{{ bill[6] }}</span>{% else %}<span class="text-muted">—</span>{% endif %}</td>
+                            <td>
+                                <span style="font-family:'Manrope',sans-serif;font-weight:700;font-size:.82rem;color:var(--primary);background:rgba(0,104,95,.05);padding:.2rem .5rem;border-radius:6px">#{{ bill[0] }}</span>
+                            </td>
+                            <td>
+                                <div style="display:flex;align-items:center;gap:.4rem">
+                                    <span class="material-symbols-outlined" style="font-size:1rem;color:var(--primary);opacity:.4;font-variation-settings:'FILL' 1">medication</span>
+                                    <strong>{{ bill[1] or 'Deleted' }}</strong>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-info">{{ bill[2] or '—' }}</span></td>
+                            <td><span style="font-weight:600">{{ bill[3] }}</span></td>
+                            <td><strong style="color:var(--medical-green);font-family:'Manrope',sans-serif">₹{{ "%.2f" | format(bill[4]) }}</strong></td>
+                            <td><span class="text-muted">{{ bill[5] }}</span></td>
+                            <td>
+                                {% if bill[6] %}
+                                <div style="display:flex;align-items:center;gap:.35rem">
+                                    <div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,rgba(0,104,95,.08),rgba(0,104,95,.04));display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:var(--primary)">{{ bill[6][0] | upper }}</div>
+                                    <span style="font-size:.82rem;font-weight:500">{{ bill[6] }}</span>
+                                </div>
+                                {% else %}<span class="text-muted">—</span>{% endif %}
+                            </td>
                         </tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
-            <p class="text-muted mt-3">Total: <strong>{{ bills | length }}</strong> records</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1rem">
+                <p class="text-muted" style="margin:0">Showing <strong>{{ bills | length }}</strong> transaction(s)</p>
+            </div>
         {% else %}
             <div class="empty-state">
-                <span class="material-symbols-outlined" style="font-size:3rem;color:var(--outline)">receipt_long</span>
-                <p>No billing records found</p>
+                <span class="material-symbols-outlined" style="font-size:3.5rem;color:var(--outline);opacity:.5">receipt_long</span>
+                <p style="margin-top:.75rem">No billing records found</p>
                 <a href="/bill" class="btn btn-primary mt-2">Generate First Bill</a>
             </div>
         {% endif %}

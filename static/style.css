@@ -262,3 +262,450 @@ tr:last-child td{border-bottom:none}
 @media(max-width:1024px){.dashboard-grid{grid-template-columns:1fr}.page-layout-split{flex-direction:column}}
 @media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.collapsed{transform:translateX(0)}.main-content{margin-left:0}.sidebar-toggle{display:block}.page-content{padding:1rem}.topbar{padding:0 1rem}.stats-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.form-row{grid-template-columns:1fr}.form-actions{flex-direction:column}}
 @media(max-width:480px){.login-form-panel{padding:1.5rem}.topbar-greeting{display:none}.actions{flex-direction:column}}
+
+/* =====================================================
+   PREMIUM UI ENHANCEMENTS — Enterprise Healthcare SaaS
+   ===================================================== */
+
+/* --- Enhanced Sidebar --- */
+.sidebar {
+    background:linear-gradient(180deg,#fff 0%,#f8fdfb 100%);
+    box-shadow:2px 0 16px rgba(0,104,95,.04);
+    border-right:1px solid rgba(0,104,95,.08);
+}
+.sidebar-header {
+    background:linear-gradient(135deg,rgba(0,104,95,.03) 0%,transparent 100%);
+    border-bottom:1px solid rgba(0,104,95,.06);
+}
+.logo-icon {
+    background:linear-gradient(135deg,var(--primary) 0%,var(--primary-container) 100%);
+    box-shadow:0 4px 12px rgba(0,104,95,.2);
+    transition:transform .3s;
+}
+.logo-icon:hover {transform:scale(1.08) rotate(-3deg)}
+.sidebar-user {
+    background:linear-gradient(135deg,rgba(0,104,95,.02) 0%,transparent 100%);
+    border-bottom:1px solid rgba(0,104,95,.06);
+}
+.user-avatar {
+    box-shadow:0 2px 8px rgba(0,104,95,.15);
+    transition:transform .3s;
+}
+.user-avatar:hover {transform:scale(1.1)}
+.nav-item {
+    border-radius:0 8px 8px 0;margin-right:.75rem;
+    transition:all .25s cubic-bezier(.4,0,.2,1);
+}
+.nav-item:hover {
+    background:rgba(0,104,95,.06);color:var(--primary);
+    transform:translateX(4px);
+}
+.nav-item.active {
+    background:linear-gradient(135deg,rgba(0,104,95,.08) 0%,rgba(0,131,120,.04) 100%);
+    box-shadow:inset 3px 0 0 var(--primary);border-left-color:transparent;
+}
+.logout-btn {border-radius:var(--radius)!important;margin:.25rem .75rem!important}
+.logout-btn:hover {background:rgba(239,68,68,.06)!important;color:var(--error)!important;transform:translateX(4px)!important}
+.notif-badge {animation:pulse 2s infinite;box-shadow:0 0 0 3px rgba(239,68,68,.15)}
+
+/* --- Enhanced Topbar --- */
+.topbar {
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(0,104,95,.06);
+    box-shadow:0 1px 8px rgba(0,104,95,.03);
+}
+
+/* --- Enhanced Main Content Background --- */
+.main-content {
+    background:linear-gradient(180deg,#f5faf8 0%,#f0f7f4 50%,#f5faf8 100%);
+    position:relative;
+}
+.page-content {animation:contentFadeIn .4s ease-out}
+@keyframes contentFadeIn {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* --- Floating Healthcare BG Pattern --- */
+.main-content::before {
+    content:'';position:fixed;top:0;right:0;width:50vw;height:50vh;
+    background:radial-gradient(circle at 80% 20%,rgba(0,131,120,.03) 0%,transparent 60%);
+    pointer-events:none;z-index:0;
+}
+.page-content {position:relative;z-index:1}
+
+/* --- Premium Stat Cards --- */
+.stat-card {
+    background:linear-gradient(135deg,#fff 0%,#fafffe 100%);
+    border:1px solid rgba(0,104,95,.06);
+    box-shadow:0 2px 8px rgba(0,104,95,.04),0 1px 3px rgba(0,0,0,.02);
+    transition:all .3s cubic-bezier(.4,0,.2,1);
+    position:relative;overflow:hidden;
+}
+.stat-card::after {
+    content:'';position:absolute;top:0;right:0;width:80px;height:80px;
+    background:radial-gradient(circle,rgba(0,104,95,.03) 0%,transparent 70%);
+    border-radius:50%;transform:translate(30%,-30%);
+}
+.stat-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 8px 24px rgba(0,104,95,.08),0 4px 8px rgba(0,0,0,.03);
+    border-color:rgba(0,104,95,.12);
+}
+.stat-icon {
+    transition:transform .3s;border-radius:var(--radius-lg);
+}
+.stat-card:hover .stat-icon {transform:scale(1.1) rotate(-5deg)}
+.stat-value {
+    background:linear-gradient(135deg,var(--on-surface) 0%,var(--on-surface-variant) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+}
+
+/* --- Premium Dashboard Cards --- */
+.dashboard-card {
+    background:linear-gradient(135deg,#fff 0%,#fcfffe 100%);
+    border:1px solid rgba(0,104,95,.06);
+    box-shadow:0 2px 12px rgba(0,104,95,.04),0 1px 3px rgba(0,0,0,.02);
+    transition:all .3s cubic-bezier(.4,0,.2,1);
+    position:relative;overflow:hidden;
+}
+.dashboard-card::before {
+    content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--primary),var(--medical-green),var(--primary-container));
+    opacity:0;transition:opacity .3s;
+}
+.dashboard-card:hover {
+    box-shadow:0 8px 28px rgba(0,104,95,.07),0 4px 8px rgba(0,0,0,.02);
+    border-color:rgba(0,104,95,.1);
+}
+.dashboard-card:hover::before {opacity:1}
+.card-header {
+    background:linear-gradient(135deg,rgba(0,104,95,.02) 0%,transparent 100%);
+    border-bottom:1px solid rgba(0,104,95,.06);
+}
+.card-header h3 {
+    background:linear-gradient(135deg,var(--on-surface),var(--primary));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* --- Enhanced Tables --- */
+thead {
+    background:linear-gradient(135deg,rgba(0,104,95,.04) 0%,rgba(16,185,129,.02) 100%);
+}
+th {
+    color:var(--primary);font-weight:700;letter-spacing:.8px;
+    border-bottom:2px solid rgba(0,104,95,.1);
+}
+td {transition:all .2s}
+tr {transition:all .2s}
+tr:hover {
+    background:linear-gradient(135deg,rgba(0,104,95,.03) 0%,rgba(16,185,129,.02) 100%)!important;
+    transform:scale(1.002);
+}
+tr:hover td {color:var(--on-surface)}
+tbody tr {animation:rowSlideIn .3s ease-out both}
+@keyframes rowSlideIn {from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+tbody tr:nth-child(1){animation-delay:.02s}tbody tr:nth-child(2){animation-delay:.04s}
+tbody tr:nth-child(3){animation-delay:.06s}tbody tr:nth-child(4){animation-delay:.08s}
+tbody tr:nth-child(5){animation-delay:.1s}tbody tr:nth-child(6){animation-delay:.12s}
+tbody tr:nth-child(7){animation-delay:.14s}tbody tr:nth-child(8){animation-delay:.16s}
+
+/* --- Enhanced Status Badges --- */
+.status {
+    backdrop-filter:blur(4px);transition:all .2s;
+    box-shadow:0 1px 4px rgba(0,0,0,.04);
+}
+.status:hover {transform:scale(1.05)}
+.badge {transition:all .2s}
+.badge:hover {transform:scale(1.05)}
+.badge-info {
+    background:linear-gradient(135deg,rgba(0,104,95,.06),rgba(0,131,120,.04));
+    border:1px solid rgba(0,104,95,.08);
+}
+
+/* --- Enhanced Forms --- */
+.form-group input,
+.form-group textarea,
+.form-group select {
+    border:1.5px solid var(--outline-variant);
+    transition:all .25s cubic-bezier(.4,0,.2,1);
+    background:var(--surface-lowest);
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(0,104,95,.08),0 2px 12px rgba(0,104,95,.06);
+    background:#fff;
+}
+.form-group input:hover:not(:focus),
+.form-group textarea:hover:not(:focus) {
+    border-color:var(--outline);
+}
+.form-group label {
+    transition:color .2s;
+}
+.form-group:focus-within label {
+    color:var(--primary);
+}
+
+/* --- Enhanced Buttons --- */
+.btn {
+    transition:all .25s cubic-bezier(.4,0,.2,1);
+    position:relative;overflow:hidden;
+}
+.btn::after {
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,transparent,rgba(255,255,255,.15));
+    opacity:0;transition:opacity .25s;
+}
+.btn:hover::after {opacity:1}
+.btn:hover {transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,104,95,.12)}
+.btn:active {transform:translateY(0)}
+.btn-primary {
+    background:linear-gradient(135deg,var(--primary),var(--primary-container));
+    box-shadow:0 2px 8px rgba(0,104,95,.15);
+}
+.btn-success {
+    background:linear-gradient(135deg,#10B981,#059669);
+    box-shadow:0 2px 8px rgba(16,185,129,.2);
+}
+.btn-danger {
+    background:linear-gradient(135deg,#EF4444,#dc2626);
+    box-shadow:0 2px 8px rgba(239,68,68,.2);
+}
+
+/* --- Enhanced Quick Actions --- */
+.quick-action {
+    background:linear-gradient(135deg,#fff,#fafffe);
+    border:1px solid rgba(0,104,95,.06);
+    box-shadow:0 2px 8px rgba(0,104,95,.03);
+    transition:all .3s cubic-bezier(.4,0,.2,1);
+}
+.quick-action:hover {
+    background:linear-gradient(135deg,rgba(0,104,95,.04),rgba(16,185,129,.03));
+    transform:translateY(-4px);
+    box-shadow:0 8px 20px rgba(0,104,95,.1);
+    border-color:var(--primary);
+}
+.quick-action:hover .qa-icon {transform:scale(1.15) rotate(-5deg);transition:transform .3s}
+
+/* --- Enhanced Search Box --- */
+.search-box input {
+    border:1.5px solid var(--outline-variant);
+    transition:all .25s;
+    background:var(--surface-lowest);
+}
+.search-box input:focus {
+    border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(0,104,95,.08),0 4px 12px rgba(0,104,95,.06);
+    background:#fff;
+}
+.search-box button {
+    background:linear-gradient(135deg,var(--primary),var(--primary-container));
+    box-shadow:0 2px 8px rgba(0,104,95,.15);
+    transition:all .25s;
+}
+.search-box button:hover {
+    transform:translateY(-2px);
+    box-shadow:0 4px 14px rgba(0,104,95,.25);
+}
+
+/* --- Enhanced Alert Items --- */
+.alert-item {
+    transition:all .25s cubic-bezier(.4,0,.2,1);
+    border-radius:var(--radius-lg);
+}
+.alert-item:hover {
+    transform:translateX(5px);
+    box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+
+/* --- Enhanced Bill Receipt --- */
+.bill-receipt {
+    background:linear-gradient(135deg,#fff,#f8fdfb);
+    border:1px solid rgba(0,104,95,.08);
+    box-shadow:0 4px 20px rgba(0,104,95,.06);
+    position:relative;overflow:hidden;
+}
+.bill-receipt::before {
+    content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--primary),var(--medical-green));
+}
+.bill-success-icon {animation:successPop .5s cubic-bezier(.4,0,.2,1)}
+@keyframes successPop {0%{transform:scale(0)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+/* --- Enhanced Category Bars --- */
+.category-bar {
+    background:linear-gradient(90deg,var(--primary),var(--primary-container),var(--medical-green));
+    box-shadow:0 1px 4px rgba(0,104,95,.15);
+    transition:width 1s cubic-bezier(.4,0,.2,1);
+}
+.category-item:hover .category-bar {
+    box-shadow:0 2px 8px rgba(0,104,95,.25);
+}
+
+/* --- Enhanced Info Banner --- */
+.info-banner {
+    background:linear-gradient(135deg,rgba(0,104,95,.04),rgba(16,185,129,.02));
+    border:1px solid rgba(0,104,95,.1);
+    box-shadow:0 2px 8px rgba(0,104,95,.04);
+    transition:all .25s;
+}
+.info-banner:hover {
+    box-shadow:0 4px 16px rgba(0,104,95,.06);
+    transform:translateY(-1px);
+}
+
+/* --- Enhanced Flash Messages --- */
+.flash-msg {
+    box-shadow:0 4px 12px rgba(0,0,0,.06);
+    border-radius:var(--radius-lg);
+}
+
+/* --- Footer --- */
+.main-footer {
+    background:linear-gradient(135deg,rgba(0,104,95,.02),transparent);
+    border-top:1px solid rgba(0,104,95,.06);
+}
+
+/* --- Smooth Scroll --- */
+html {scroll-behavior:smooth}
+
+/* --- Selection Color --- */
+::selection {background:rgba(0,104,95,.15);color:var(--on-surface)}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {width:6px}
+::-webkit-scrollbar-track {background:transparent}
+::-webkit-scrollbar-thumb {background:rgba(0,104,95,.15);border-radius:3px}
+::-webkit-scrollbar-thumb:hover {background:rgba(0,104,95,.25)}
+
+/* =====================================================
+   FINAL GLOBAL POLISH — Enterprise Unified System
+   ===================================================== */
+
+/* --- Healthcare Background Pattern (Global) --- */
+.main-content::after {
+    content:'';position:fixed;bottom:0;left:var(--sidebar-w);width:100%;height:100%;
+    background-image:
+        radial-gradient(circle at 10% 90%,rgba(16,185,129,.02) 0%,transparent 40%),
+        radial-gradient(circle at 90% 10%,rgba(0,104,95,.02) 0%,transparent 40%);
+    pointer-events:none;z-index:0;
+}
+
+/* --- Topbar Page Title Gradient --- */
+.topbar-title h2 {
+    font-family:'Manrope',sans-serif;font-size:1.15rem;font-weight:700;
+    background:linear-gradient(135deg,var(--on-surface) 0%,var(--primary) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* --- Notification Dot Polish --- */
+.notif-dot {
+    position:absolute;top:6px;right:6px;width:8px;height:8px;
+    background:var(--error);border-radius:50%;border:2px solid #fff;
+    animation:notifPulse 2s infinite;
+}
+@keyframes notifPulse {0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.3)}50%{box-shadow:0 0 0 4px rgba(239,68,68,.08)}}
+.notif-bell:hover {background:rgba(0,104,95,.08)!important;color:var(--primary)!important}
+
+/* --- Unified Empty States --- */
+.empty-state {
+    text-align:center;padding:2.5rem 1rem;
+    background:linear-gradient(135deg,rgba(0,104,95,.01),rgba(16,185,129,.01));
+    border-radius:var(--radius-lg);border:1px dashed rgba(0,104,95,.08);
+}
+.empty-state p {color:var(--outline);font-size:.88rem;margin-top:.5rem}
+
+/* --- Top Item / Ranking Polish --- */
+.top-item {
+    display:flex;align-items:center;justify-content:space-between;
+    padding:.65rem .75rem;border-radius:var(--radius);margin-bottom:.35rem;
+    transition:all .2s;border:1px solid transparent;
+}
+.top-item:hover {background:rgba(0,104,95,.03);border-color:rgba(0,104,95,.06);transform:translateX(3px)}
+.top-rank {
+    width:28px;height:28px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-size:.7rem;font-weight:700;margin-right:.75rem;flex-shrink:0;
+    background:var(--surface-container);color:var(--outline);
+}
+.rank-1 {background:linear-gradient(135deg,#FFD700,#FFA500);color:#fff;box-shadow:0 2px 8px rgba(255,215,0,.3)}
+.rank-2 {background:linear-gradient(135deg,#C0C0C0,#A8A8A8);color:#fff;box-shadow:0 2px 8px rgba(192,192,192,.3)}
+.rank-3 {background:linear-gradient(135deg,#CD7F32,#A0522D);color:#fff;box-shadow:0 2px 8px rgba(205,127,50,.3)}
+.top-item-name {font-weight:600;font-size:.88rem;color:var(--on-surface)}
+.top-item-detail {font-size:.72rem;color:var(--outline)}
+.top-item-value {font-family:'Manrope',sans-serif;font-weight:700;color:var(--medical-green);font-size:.92rem}
+
+/* --- Chart Container --- */
+.chart-container {
+    position:relative;height:260px;
+    padding:.5rem;
+}
+
+/* --- Analytics Grid --- */
+.analytics-grid {
+    display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-bottom:1.5rem;
+}
+@media(max-width:768px){.analytics-grid{grid-template-columns:1fr}}
+
+/* --- Audit Log Actions --- */
+.log-action {
+    display:inline-flex;align-items:center;padding:.2rem .6rem;
+    border-radius:20px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+}
+.log-SALE,.log-sale {background:rgba(16,185,129,.08);color:var(--medical-green)}
+.log-ADD,.log-add {background:rgba(59,130,246,.08);color:var(--info)}
+.log-UPDATE,.log-update {background:rgba(245,158,11,.08);color:var(--warning)}
+.log-DELETE,.log-delete {background:rgba(239,68,68,.08);color:var(--error)}
+.log-time {font-size:.78rem;color:var(--outline);font-family:'Inter',sans-serif}
+
+/* --- Expiry Status Badges (Analytics) --- */
+.expiry-status {
+    display:inline-flex;align-items:center;gap:3px;padding:.2rem .6rem;
+    border-radius:20px;font-size:.72rem;font-weight:600;
+}
+.expiry-expired {background:rgba(239,68,68,.08);color:var(--error)}
+.expiry-critical {background:rgba(245,158,11,.08);color:var(--warning)}
+.expiry-safe {background:rgba(16,185,129,.08);color:var(--medical-green)}
+
+/* --- Form Page Container Polish --- */
+.form-page-container {max-width:660px;margin:0 auto}
+.form-page-container .dashboard-card {animation:cardSlideUp .4s ease-out}
+@keyframes cardSlideUp {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* --- Bill Success State --- */
+.bill-success {text-align:center;animation:cardSlideUp .5s ease-out}
+
+/* --- Page Layout Split (Staff Management) --- */
+.page-layout-split {display:flex;gap:1.5rem;align-items:flex-start}
+@media(max-width:768px){.page-layout-split{flex-direction:column}}
+
+/* --- Sidebar Mobile Overlay --- */
+@media(max-width:768px){
+    .sidebar:not(.collapsed) ~ .main-content::before {
+        content:none;
+    }
+    .sidebar.collapsed {
+        transform:translateX(0);
+        box-shadow:4px 0 20px rgba(0,0,0,.1);
+    }
+}
+
+/* --- Enhanced Focus Visibility (a11y) --- */
+.btn:focus-visible,.nav-item:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+    outline:2px solid var(--primary);outline-offset:2px;
+}
+
+/* --- Print Styles --- */
+@media print {
+    .sidebar,.topbar,.main-footer,.btn,.form-actions,.search-box {display:none!important}
+    .main-content {margin-left:0!important}
+    .page-content {padding:0!important}
+    .dashboard-card {break-inside:avoid;box-shadow:none!important;border:1px solid #ddd!important}
+    .dashboard-card::before {display:none!important}
+}
+
+/* --- Subtle Page Load Animation --- */
+.stats-grid {animation:contentFadeIn .35s ease-out .1s both}
+.dashboard-grid {animation:contentFadeIn .35s ease-out .2s both}
+.analytics-grid {animation:contentFadeIn .35s ease-out .15s both}

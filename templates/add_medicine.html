@@ -5,21 +5,43 @@
 {% block content %}
 <div class="form-page-container">
     <div class="dashboard-card">
-        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">add_circle</span>New Medicine</h3></div>
+        <div class="card-header">
+            <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">add_circle</span>New Medicine</h3>
+            <span class="badge badge-info">New Entry</span>
+        </div>
         <div class="card-body">
             {% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
             <form method="POST" id="add-medicine-form">
                 <div class="form-row">
-                    <div class="form-group"><label for="name">Medicine Name</label><input type="text" id="name" name="name" placeholder="e.g., Paracetamol 500mg" required></div>
-                    <div class="form-group"><label for="category">Category</label><input type="text" id="category" name="category" placeholder="e.g., Analgesic" required></div>
+                    <div class="form-group">
+                        <label for="name"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">medication</span> Medicine Name</label>
+                        <input type="text" id="name" name="name" placeholder="e.g., Paracetamol 500mg" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">category</span> Category</label>
+                        <input type="text" id="category" name="category" placeholder="e.g., Analgesic" required>
+                    </div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label for="price">Price (₹)</label><input type="number" step="0.01" id="price" name="price" placeholder="e.g., 25.50" required></div>
-                    <div class="form-group"><label for="quantity">Quantity</label><input type="number" id="quantity" name="quantity" placeholder="e.g., 500" required></div>
+                    <div class="form-group">
+                        <label for="price"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">payments</span> Price (₹)</label>
+                        <input type="number" step="0.01" id="price" name="price" placeholder="e.g., 25.50" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">inventory_2</span> Quantity</label>
+                        <input type="number" id="quantity" name="quantity" placeholder="e.g., 500" required>
+                    </div>
                 </div>
                 <div class="form-row">
-                    <div class="form-group"><label for="expiry_date">Expiry Date</label><input type="date" id="expiry_date" name="expiry_date"></div>
-                    <div class="form-group"><label for="threshold_quantity">Low Stock Threshold</label><input type="number" id="threshold_quantity" name="threshold_quantity" value="10" placeholder="e.g., 10"><small class="form-hint">Alert when stock falls below this</small></div>
+                    <div class="form-group">
+                        <label for="expiry_date"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">event</span> Expiry Date</label>
+                        <input type="date" id="expiry_date" name="expiry_date">
+                    </div>
+                    <div class="form-group">
+                        <label for="threshold_quantity"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:text-bottom">warning</span> Low Stock Threshold</label>
+                        <input type="number" id="threshold_quantity" name="threshold_quantity" value="10" placeholder="e.g., 10">
+                        <small class="form-hint">Alert when stock falls below this</small>
+                    </div>
                 </div>
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary"><span class="material-symbols-outlined" style="font-size:16px">add</span> Add Medicine</button>

@@ -7,18 +7,26 @@
 {% endblock %}
 
 {% block content %}
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem">
+    <p style="color:var(--on-surface-variant);font-size:.9rem;margin:0">
+        <span class="material-symbols-outlined" style="font-size:16px;vertical-align:text-bottom;margin-right:4px">insights</span>
+        Business intelligence & inventory health monitoring
+    </p>
+    <a href="/admin/billing-history" class="btn btn-outline btn-small"><span class="material-symbols-outlined" style="font-size:16px">receipt_long</span> Sales History</a>
+</div>
+
 <!-- Expiry Overview Stats -->
 <div class="stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">
     <div class="stat-card stat-danger">
-        <div class="stat-icon"><span class="material-symbols-outlined">error</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">error</span></div>
         <div class="stat-details"><span class="stat-value">{{ data.get('expired_count',0) }}</span><span class="stat-label">Expired</span></div>
     </div>
     <div class="stat-card stat-warning">
-        <div class="stat-icon"><span class="material-symbols-outlined">schedule</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">schedule</span></div>
         <div class="stat-details"><span class="stat-value">{{ data.get('expiring_30',0) }}</span><span class="stat-label">Expiring &lt;30 Days</span></div>
     </div>
     <div class="stat-card stat-info">
-        <div class="stat-icon"><span class="material-symbols-outlined">event</span></div>
+        <div class="stat-icon"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">event</span></div>
         <div class="stat-details"><span class="stat-value">{{ data.get('expiring_90',0) }}</span><span class="stat-label">Expiring &lt;90 Days</span></div>
     </div>
 </div>
@@ -26,11 +34,11 @@
 <!-- Charts Row -->
 <div class="analytics-grid">
     <div class="dashboard-card">
-        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">trending_up</span>Daily Revenue (7 Days)</h3></div>
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">trending_up</span>Daily Revenue (7 Days)</h3></div>
         <div class="card-body"><div class="chart-container"><canvas id="dailyChart"></canvas></div></div>
     </div>
     <div class="dashboard-card">
-        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">bar_chart</span>Monthly Revenue</h3></div>
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">bar_chart</span>Monthly Revenue</h3></div>
         <div class="card-body"><div class="chart-container"><canvas id="monthlyChart"></canvas></div></div>
     </div>
 </div>
@@ -38,7 +46,7 @@
 <!-- Rankings Row -->
 <div class="analytics-grid">
     <div class="dashboard-card">
-        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--warning)">emoji_events</span>Top Selling Medicines</h3></div>
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--warning);font-variation-settings:'FILL' 1">emoji_events</span>Top Selling Medicines</h3></div>
         <div class="card-body">
             {% for med in data.get('top_medicines',[]) %}
             <div class="top-item">
@@ -53,7 +61,7 @@
     </div>
 
     <div class="dashboard-card">
-        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">pie_chart</span>Revenue by Category</h3></div>
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">pie_chart</span>Revenue by Category</h3></div>
         <div class="card-body"><div class="chart-container"><canvas id="categoryChart"></canvas></div></div>
     </div>
 </div>
@@ -61,7 +69,7 @@
 <!-- Top Billers + Expiry Tracking -->
 <div class="analytics-grid">
     <div class="dashboard-card">
-        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--medical-green)">person</span>Top Billers</h3></div>
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--medical-green);font-variation-settings:'FILL' 1">person</span>Top Billers</h3></div>
         <div class="card-body">
             {% for b in data.get('top_billers',[]) %}
             <div class="top-item">
@@ -76,7 +84,7 @@
     </div>
 
     <div class="dashboard-card">
-        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--error)">event_busy</span>Expiry Tracker</h3></div>
+        <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--error);font-variation-settings:'FILL' 1">event_busy</span>Expiry Tracker</h3></div>
         <div class="card-body">
             <div class="table-responsive">
                 <table>
@@ -105,7 +113,10 @@
 
 <!-- Inventory Audit Log -->
 <div class="dashboard-card">
-    <div class="card-header"><h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary)">history</span>Inventory Audit Log</h3></div>
+    <div class="card-header">
+        <h3><span class="material-symbols-outlined" style="font-size:18px;vertical-align:text-bottom;margin-right:6px;color:var(--primary);font-variation-settings:'FILL' 1">history</span>Inventory Audit Log</h3>
+        {% if data.get('inventory_logs') %}<span class="badge badge-info">{{ data.inventory_logs | length }} entries</span>{% endif %}
+    </div>
     <div class="card-body">
         {% if data.get('inventory_logs') %}
         <div class="table-responsive">
@@ -117,9 +128,16 @@
                         <td><span class="log-time">{{ log[7].strftime('%d %b %H:%M') if log[7] else '—' }}</span></td>
                         <td>{{ log[1] or 'Deleted' }}</td>
                         <td><span class="log-action log-{{ log[2] }}">{{ log[2] }}</span></td>
-                        <td>{% if log[3] > 0 %}+{% endif %}{{ log[3] }}</td>
+                        <td>{% if log[3] > 0 %}<span style="color:var(--medical-green);font-weight:600">+{{ log[3] }}</span>{% else %}<span style="color:var(--error);font-weight:600">{{ log[3] }}</span>{% endif %}</td>
                         <td>{{ log[4] }} → {{ log[5] }}</td>
-                        <td><span class="badge badge-info">{{ log[6] or '—' }}</span></td>
+                        <td>
+                            {% if log[6] %}
+                            <div style="display:flex;align-items:center;gap:.3rem">
+                                <div style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,rgba(0,104,95,.08),rgba(0,104,95,.04));display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;color:var(--primary)">{{ log[6][0] | upper }}</div>
+                                <span style="font-size:.8rem">{{ log[6] }}</span>
+                            </div>
+                            {% else %}—{% endif %}
+                        </td>
                         <td class="text-muted">{{ log[8][:30] if log[8] else '—' }}</td>
                     </tr>
                     {% endfor %}
@@ -139,15 +157,16 @@
 {% block scripts %}
 <script>
 const chartColors = {primary:'#00685f',teal:'#008378',green:'#10B981',softTeal:'#99F6E4',warning:'#F59E0B',info:'#3B82F6',error:'#EF4444',border:'#E2E8F0'};
-const chartDefaults = {responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:{color:'#f0f5f2'},ticks:{font:{family:'Inter'}}},x:{grid:{display:false},ticks:{font:{family:'Inter',size:11}}}}};
+const chartFont = {family:'Inter',size:12};
+const chartDefaults = {responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(0,104,95,.04)'},ticks:{font:chartFont}},x:{grid:{display:false},ticks:{font:{...chartFont,size:11}}}}};
 
 // Daily Revenue Chart
 const dailyData = {{ data.get('daily_revenue',[])|tojson }};
 if(dailyData.length){
     new Chart(document.getElementById('dailyChart'),{type:'line',data:{
         labels:dailyData.map(d=>d.date.slice(5)),
-        datasets:[{data:dailyData.map(d=>d.revenue),borderColor:chartColors.primary,backgroundColor:'rgba(0,104,95,0.06)',fill:true,tension:.4,pointRadius:5,pointBackgroundColor:chartColors.primary,borderWidth:2}]
-    },options:{...chartDefaults,plugins:{...chartDefaults.plugins,tooltip:{callbacks:{label:c=>'₹'+c.raw.toFixed(0)}}}}});
+        datasets:[{data:dailyData.map(d=>d.revenue),borderColor:chartColors.primary,backgroundColor:'rgba(0,104,95,0.06)',fill:true,tension:.4,pointRadius:5,pointBackgroundColor:'#fff',pointBorderColor:chartColors.primary,pointBorderWidth:2,pointHoverRadius:7,borderWidth:2.5}]
+    },options:{...chartDefaults,plugins:{...chartDefaults.plugins,tooltip:{backgroundColor:'#fff',titleColor:'#171d1c',bodyColor:'#3d4947',borderColor:'rgba(0,104,95,.1)',borderWidth:1,cornerRadius:10,padding:12,callbacks:{label:c=>'₹'+c.raw.toFixed(0)}}}}});
 }
 
 // Monthly Revenue Chart
@@ -155,17 +174,17 @@ const monthlyData = {{ data.get('monthly_revenue',[])|tojson }};
 if(monthlyData.length){
     new Chart(document.getElementById('monthlyChart'),{type:'bar',data:{
         labels:monthlyData.map(d=>d.month),
-        datasets:[{data:monthlyData.map(d=>d.revenue),backgroundColor:chartColors.primary,borderRadius:6,borderSkipped:false,maxBarThickness:40}]
-    },options:{...chartDefaults,plugins:{...chartDefaults.plugins,tooltip:{callbacks:{label:c=>'₹'+c.raw.toFixed(0)+' ('+monthlyData[c.dataIndex].bills+' bills)'}}}}});
+        datasets:[{data:monthlyData.map(d=>d.revenue),backgroundColor:'rgba(0,104,95,.75)',hoverBackgroundColor:chartColors.primary,borderRadius:8,borderSkipped:false,maxBarThickness:40}]
+    },options:{...chartDefaults,plugins:{...chartDefaults.plugins,tooltip:{backgroundColor:'#fff',titleColor:'#171d1c',bodyColor:'#3d4947',borderColor:'rgba(0,104,95,.1)',borderWidth:1,cornerRadius:10,padding:12,callbacks:{label:c=>'₹'+c.raw.toFixed(0)+' ('+monthlyData[c.dataIndex].bills+' bills)'}}}}});
 }
 
 // Category Doughnut
 const catData = {{ data.get('category_revenue',[])|tojson }};
 if(catData.length){
-    const catColors = [chartColors.primary,chartColors.teal,chartColors.green,chartColors.info,chartColors.warning,'#6366f1'];
+    const catColors = [chartColors.primary,chartColors.teal,chartColors.green,chartColors.info,chartColors.warning,'#6366f1','#ec4899','#8b5cf6'];
     new Chart(document.getElementById('categoryChart'),{type:'doughnut',data:{
-        labels:catData.map(d=>d.category),datasets:[{data:catData.map(d=>d.revenue),backgroundColor:catColors.slice(0,catData.length),borderWidth:0,hoverOffset:6}]
-    },options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'bottom',labels:{padding:12,usePointStyle:true,font:{family:'Inter',size:12}}}}}});
+        labels:catData.map(d=>d.category),datasets:[{data:catData.map(d=>d.revenue),backgroundColor:catColors.slice(0,catData.length),borderWidth:0,hoverOffset:8}]
+    },options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{padding:14,usePointStyle:true,pointStyle:'circle',font:{family:'Inter',size:12}}}}}});
 }
 </script>
 {% endblock %}
